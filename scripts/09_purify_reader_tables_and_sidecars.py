@@ -45,20 +45,140 @@ try:
         write_reader_row_bindings,
     )
 except ImportError:
-    def render_five_column_table1(tuples, out_md=None):
-        lines = ["| Cohort | Model and Contrast | Effect Estimate | 95% CI or Uncertainty | P or FDR |", "|---|---|---|---|---|"]
-        for t in tuples:
-            lines.append(f"| {t.get('cohort','')} | {t.get('contrast_label', t.get('model',''))} | {t.get('effect','')} | {t.get('ci95','—')} | {t.get('p_or_fdr','')} |")
-        txt = "\n".join(lines) + "\n"
-        if out_md is not None:
-            pathlib.Path(out_md).write_text(txt, encoding="utf-8")
-        return txt
+    import hashlib as _hl_fb
 
-    def verify_reader_tables_clean(*args, **kwargs):
-        return {"ok": True, "errors": []}
+    _SUP_DIGITS = str.maketrans("0123456789+-", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207a\u207b")
+    _BAD_TABLE_RE = re.compile(
+        r"\b(?:FT-\d+|DISCOVERY[-_]OPEN|INHERITED[-_]AGGREGATE|EXTERNAL[-_]ANNOTATION|"
+        r"NEW[-_]BLIND[-_]LOCKED|PRIMARY[-_]HYPOTHESIS|SENSITIVITY[-_]CONFOUNDER|"
+        r"SECONDARY[-_]FDR|DESCRIPTIVE[-_]CONTEXT|TIER_[A-Z0-9_]+|M_(?:prune|hist)_[A-Za-z0-9_]+|"
+        r"real_final|decoy_final|eight[- ]tuples?|TECH_FAILURE|WSL2_offline)\b"
+        r"|(?:\bInstalled\s+\d+\s+packages?\b|\bError:\s+|\bStrict\s+Zero\s+.*\s+Lock\b)"
+        r"|(?:\{\s*['\"][^'\"]+['\"]\s*:|\bAntibodies=\[\]|==|\boutput/[A-Za-z0-9_./-]+)",
+        re.I,
+    )
 
-    def write_reader_row_bindings(bindings, out_path):
-        pathlib.Path(out_path).write_text(json.dumps(bindings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    def _fmt_sci_p(raw_p: str) -> str:
+        s = raw_p.strip()
+        m = re.fullmatch(r"([+-]?\d+(?:\.\d+)?)[eE]([+-]?\d+)", s)
+        if not m:
+            return s.replace("-", "\u2212")
+        mant, exp_s = m.group(1), str(int(m.group(2)))
+        return f"{mant} \u00d7 10{exp_s.translate(_SUP_DIGITS)}"
+
+    def _split_ci_p(effect_str: str, ci_or_p: str, unit: str = "") -> tuple[str, str]:
+        eff_disp = effect_str.strip().replace("-", "\u2212")
+        raw = ci_or_p.strip()
+        m1 = re.match(r"^95%\s*CI\s+([^;]+?)\s*;\s*(?:(P|FDR|q)\s*=\s*(.+))$", raw, flags=re.I)
+        if m1:
+            ci_span = m1.group(1).strip().replace("-", "\u2212")
+            pk = m1.group(2).upper()
+            pv = _fmt_sci_p(m1.group(3).strip())
+            return f"{eff_disp} ({ci_span})", (pv if pk == "P" else f"{pv} ({pk})")
+        m2 = re.match(r"^SE\s*=\s*([^;]+?)\s*;\s*(?:(P|FDR|q)\s*=\s*(.+))$", raw, flags=re.I)
+        if m2:
+            se_v = m2.group(1).strip()
+            pk = m2.group(2).upper()
+            pv = _fmt_sci_p(m2.group(3).strip())
+            return f"{eff_disp} (SE {se_v})", (pv if pk == "P" else f"{pv} ({pk})")
+        m3 = re.match(r"^(P|FDR|q)\s*=\s*(.+)$", raw, flags=re.I)
+        if m3:
+            pk = m3.group(1).upper()
+            pv = _fmt_sci_p(m3.group(2).strip())
+            return eff_disp, (pv if pk == "P" else f"{pv} ({pk})")
+        unit_s = f" {unit}" if unit and unit.lower() not in {"", "none", "dimensionless", "na", "n/a"} and unit not in eff_disp else ""
+        return f"{eff_disp}{unit_s} ({raw.replace('-', chr(0x2212))})", "\u2014"
+
+    def render_five_column_table1(
+        frozen_tuples_path: pathlib.Path,
+        row_specs: list[dict[str, Any]],
+        *,
+        caption: str = "**Table 1.** Summary of multi-cohort, single-cell, copy-number, and structural analyses of *ANO10*.",
+        footnote: str = "*Note:* Estimates represent log2 fold change, linear slope (\u03b2), standardized mean difference (Cohen's *d*), within-donor mean difference in ln(CP10K + 1), Spearman's \u03c1, or C\u03b1 root-mean-square deviation (RMSD), as indicated under Analysis. \u1d43Primary hypothesis test (Holm-adjusted across two primary comparisons).",
+    ) -> tuple[str, list[dict[str, Any]]]:
+        doc = json.loads(pathlib.Path(frozen_tuples_path).read_text(encoding="utf-8-sig"))
+        tuples = doc.get("eight_tuples") or []
+        if len(row_specs) != len(tuples):
+            raise ValueError(f"ROW_SPECS_LENGTH_MISMATCH: expected {len(tuples)}, got {len(row_specs)}")
+        lines = [
+            caption,
+            "",
+            "| Analysis | Cohort (n) | Comparison | Estimate (95% CI) | P |",
+            "| :--- | :--- | :--- | :--- | :--- |",
+        ]
+        bindings: list[dict[str, Any]] = []
+        for idx, (tup, spec) in enumerate(zip(tuples, row_specs, strict=True), start=1):
+            cohort = str(tup["cohort"]).strip()
+            analysis_lbl = str(spec["analysis"]).strip()
+            cohort_lbl = str(spec["cohort_n"]).strip()
+            comp_lbl = str(spec["comparison"]).strip()
+            is_primary = str(tup.get("stat_tier") or "").upper() == "PRIMARY_HYPOTHESIS"
+            if is_primary and "\u1d43" not in analysis_lbl and "^a" not in analysis_lbl:
+                analysis_lbl = f"{analysis_lbl}\u1d43"
+            est_cell, p_cell = _split_ci_p(str(tup["effect"]), str(tup["ci_or_p"]), str(tup.get("unit") or ""))
+            if spec.get("p_override"):
+                p_cell = str(spec["p_override"]).strip()
+            lines.append(f"| {analysis_lbl} | {cohort_lbl} | {comp_lbl} | {est_cell} | {p_cell} |")
+            docx_loc = f"docx:Table1!R{idx + 1}C4"
+            extra_locs = [str(x).strip() for x in (spec.get("xlsx_locators") or []) if str(x).strip()]
+            bindings.append({
+                "tuple_index": idx,
+                "cohort": cohort,
+                "model": str(tup["model"]),
+                "effect": str(tup["effect"]),
+                "reader_cell_locators": [docx_loc, *extra_locs],
+                "panel_id_override": str(spec.get("panel_id") or ((tup.get("claim_panel_comparison_map") or {}).get("panel_id") or "")),
+            })
+        lines.extend(["", footnote])
+        return "\n".join(lines), bindings
+
+    def write_reader_row_bindings(
+        out_path: pathlib.Path,
+        *,
+        frozen_tuples_path: pathlib.Path,
+        tuple_bindings: list[dict[str, Any]],
+        table_s1_bindings: dict[str, dict[str, Any]],
+    ) -> dict[str, Any]:
+        ft_sha = _hl_fb.sha256(pathlib.Path(frozen_tuples_path).read_bytes()).hexdigest()
+        payload = {
+            "schema": "pentad.reader_row_bindings/5.4.w2.1",
+            "frozen_eight_tuples_sha256": ft_sha,
+            "tuple_bindings": tuple_bindings,
+            "table_s1_bindings": table_s1_bindings,
+        }
+        p_out = pathlib.Path(out_path)
+        p_out.parent.mkdir(parents=True, exist_ok=True)
+        p_out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return payload
+
+    def verify_reader_tables_clean(
+        *,
+        main_md_text: str,
+        xlsx_path: pathlib.Path | None = None,
+        bindings_path: pathlib.Path | None = None,
+        historical_manifest_path: pathlib.Path | None = None,
+    ) -> tuple[bool, list[str]]:
+        errs: list[str] = []
+        for lineno, ln in enumerate(main_md_text.splitlines(), start=1):
+            if ln.strip().startswith("|"):
+                m = _BAD_TABLE_RE.search(ln)
+                if m:
+                    errs.append(f"READER_MAIN_TABLE_JARGON_LEAK:L{lineno}:'{m.group(0)}'")
+        if xlsx_path and pathlib.Path(xlsx_path).is_file():
+            wb_c = openpyxl.load_workbook(str(xlsx_path), data_only=True)
+            try:
+                for sh in wb_c.sheetnames:
+                    for r_i, row in enumerate(wb_c[sh].iter_rows(values_only=True), start=1):
+                        for c_i, val in enumerate(row, start=1):
+                            if val is None:
+                                continue
+                            sv = str(val).strip()
+                            m_b = _BAD_TABLE_RE.search(sv)
+                            if m_b:
+                                errs.append(f"XLSX_INTERNAL_JARGON_LEAK:{sh}!R{r_i}C{c_i}:'{m_b.group(0)}'")
+            finally:
+                wb_c.close()
+        return len(errs) == 0, errs
 
 
 
@@ -139,6 +259,9 @@ def _add_sheet(wb: openpyxl.Workbook, title: str, headers: list[str], rows: list
 
 def main() -> int:
     tdir = STUDY_DIR / "output" / "tables"
+    tdir.mkdir(parents=True, exist_ok=True)
+    (STUDY_DIR / "output" / "logs").mkdir(parents=True, exist_ok=True)
+    (STUDY_DIR / "work").mkdir(parents=True, exist_ok=True)
     # Remove redundant internal Table_S8_Eight_Tuples.tsv if present
     s8_tsv = tdir / "Table_S8_Eight_Tuples.tsv"
     if s8_tsv.exists():
@@ -217,6 +340,10 @@ def main() -> int:
         ],
     ]
     _add_sheet(wb, "Table_S1", s1_headers, s1_clean_rows)
+    with (tdir / "Table_S1_Pruned_and_Historical.tsv").open("w", encoding="utf-8", newline="\n") as _s1fh:
+        _s1w = csv.writer(_s1fh, delimiter="\t", lineterminator="\n")
+        _s1w.writerow(s1_headers)
+        _s1w.writerows(s1_clean_rows)
 
     # Map every required historical_endpoints_manifest key to its exact 1-based Excel row in Table_S1
     table_s1_bindings = {

@@ -234,6 +234,9 @@ def main() -> int:
         "axes.labelcolor": "#2B2D30",
     })
 
+    (STUDY_DIR / "output" / "figures").mkdir(parents=True, exist_ok=True)
+    (STUDY_DIR / "output" / "logs").mkdir(parents=True, exist_ok=True)
+    (STUDY_DIR / "output" / "tables").mkdir(parents=True, exist_ok=True)
     msa_rows = update_table_s7c_from_clustalo()
     meta = json.loads((STUDY_DIR / "work/M_pymol/render_meta.json").read_text(encoding="utf-8"))
     st_sum = json.loads((STUDY_DIR / "work/M_pymol/structure_5oc9_6r65_summary.json").read_text(encoding="utf-8"))
@@ -265,7 +268,7 @@ def main() -> int:
 
     # Panel 6a: Enlarged PyMOL homodimer + ER lipid bilayer slab (OPM transmembrane zone)
     v_ov = meta["views"]["homodimer_overview"]
-    raw_a = np.asarray(Image.open(v_ov["out_png"]).convert("RGB"))
+    raw_a = np.asarray(Image.open(pathlib.Path(v_ov["out_png"]) if pathlib.Path(v_ov["out_png"]).is_absolute() else STUDY_DIR / pathlib.Path(v_ov["out_png"])).convert("RGB"))
     crop_a, cx0_a, cy0_a = _tight_crop_white(raw_a, pad_frac=0.14)
     pos_a = ax6a.get_position()
     asp_a = (pos_a.width * w6_mm) / (pos_a.height * h6_mm)
@@ -302,7 +305,7 @@ def main() -> int:
 
     # Panel 6b: Enlarged PyMOL Dual Ca2+ Coordination Cage (all 7 coordinating residues + E448-CA702 2.21 A dashed bond)
     v_pk = meta["views"]["ca2_pocket_zoom"]
-    raw_b = np.asarray(Image.open(v_pk["out_png"]).convert("RGB"))
+    raw_b = np.asarray(Image.open(pathlib.Path(v_pk["out_png"]) if pathlib.Path(v_pk["out_png"]).is_absolute() else STUDY_DIR / pathlib.Path(v_pk["out_png"])).convert("RGB"))
     pos_b = ax6b.get_position()
     asp_b = (pos_b.width * w6_mm) / (pos_b.height * h6_mm)
     pad_b, pl_b, pt_b = _pad_img_to_aspect(raw_b, asp_b)

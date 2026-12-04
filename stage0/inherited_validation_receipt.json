@@ -3,7 +3,7 @@
   "child_study_id": "cesc-ano10-reforged-v54",
   "parent_study_id": "cesc-ano10-endogenous",
   "inherited_cohort": "GSE52903",
-  "parent_report_path": "C:\\Users\\WTQ\\repro-trials\\cesc-ano10-endogenous\\output\\Stage1_Validation_Full_Report.json",
+  "parent_report_path": "external/parent_study/Stage1_Validation_Full_Report.json",
   "parent_report_sha256": "971575ae704cbd97b21ca5edbce02d05003c9c011a7fabd941252acb3cccaaeb",
   "pi1_intake_approved": true,
   "pi2_attenuation_acknowledged": true,

@@ -612,7 +612,7 @@ def save_publication_figure(
 # =============================================================================
 # Fig S2: Experimental TMEM16K Crystal Structures (5OC9 vs 6R65), Dual Ca2+ Pocket,
 # AlphaFold Q9NW15 pLDDT + ClinVar SCAR10 Mapping & ANO1-ANO10 Ca2+-Pocket MSA
-# Pure Python Matplotlib (0 subprocesses; embeds WSL2 PyMOL 3.1.0 ray-traced PNGs)
+# Pure Python Matplotlib (0 subprocesses; embeds PyMOL 3.1.0 ray-traced PNGs)
 # =============================================================================
 import csv
 import datetime as dt
@@ -665,6 +665,8 @@ def _callout(ax: Any, u: float, v: float, lx: float, ly: float, label: str, col:
 
 
 def main() -> int:
+    (STUDY_DIR / "output" / "figures").mkdir(parents=True, exist_ok=True)
+    (STUDY_DIR / "output" / "logs").mkdir(parents=True, exist_ok=True)
     apply_top_journal_style(n_panels=6, palette_name="Morandi_MultiOmics_Classic")
     mpl.rcParams.update({
         "font.size": 8.8,
@@ -693,10 +695,10 @@ def main() -> int:
     for ax, tag in zip(axes, ("a", "b", "c", "d", "e", "f")):
         ax.text(-0.18, 1.14, tag, transform=ax.transAxes, fontsize=10.0, fontweight="bold", va="top", ha="left", color="#2B2D30")
 
-    # Panel a: WSL2 PyMOL 3.1.0 Homodimer Superposition (5OC9 3.20 A + 6R65 3.50 A)
+    # Panel a: PyMOL 3.1.0 Homodimer Superposition (5OC9 3.20 A + 6R65 3.50 A)
     ax_a = axes[0]
     v_ov = meta["views"]["homodimer_overview"]
-    img_a = np.asarray(Image.open(v_ov["out_png"]).convert("RGB"))
+    img_a = np.asarray(Image.open(Path(v_ov["out_png"]) if Path(v_ov["out_png"]).is_absolute() else STUDY_DIR / Path(v_ov["out_png"])).convert("RGB"))
     pos_a = ax_a.get_position()
     cell_asp_a = (pos_a.width * width_mm) / (pos_a.height * height_mm)
     pad_a, pl_a, pt_a = _pad_img_to_aspect(img_a, cell_asp_a)
@@ -720,7 +722,7 @@ def main() -> int:
     # Panel b: Dual Ca2+ Pocket Zoom (CA 701 & CA 702 + acidic pentad)
     ax_b = axes[1]
     v_pk = meta["views"]["ca2_pocket_zoom"]
-    img_b = np.asarray(Image.open(v_pk["out_png"]).convert("RGB"))
+    img_b = np.asarray(Image.open(Path(v_pk["out_png"]) if Path(v_pk["out_png"]).is_absolute() else STUDY_DIR / Path(v_pk["out_png"])).convert("RGB"))
     pos_b = ax_b.get_position()
     cell_asp_b = (pos_b.width * width_mm) / (pos_b.height * height_mm)
     pad_b, pl_b, pt_b = _pad_img_to_aspect(img_b, cell_asp_b)
