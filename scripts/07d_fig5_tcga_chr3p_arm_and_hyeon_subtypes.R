@@ -820,5 +820,6 @@ fig5 <- patchwork::wrap_plots(
 
 out_stem5 <- file.path(study_dir, "output/figures/Fig5_TCGA_chr3p_Arm_and_Hyeon_Subtypes")
 save_publication_figure(fig5, out_stem5, width_mm = width_mm, height_mm = height_mm, dpi = 600L, panel_ids = c("a", "b", "c"))
+dir.create(file.path(study_dir, "output/logs"), recursive = TRUE, showWarnings = FALSE)
 writeLines(capture.output(sessionInfo()), file.path(study_dir, "output/logs/07d_fig5_tcga_chr3p_arm_and_hyeon_subtypes.sessionInfo.txt"))
 cat("FIG5_RENDER_OK\n")

@@ -874,5 +874,6 @@ fig2 <- patchwork::wrap_plots(
 
 out_stem2 <- file.path(study_dir, "output/figures/Fig2_LCM_Progression_and_Dissection_Strata")
 save_publication_figure(fig2, out_stem2, width_mm = width_mm, height_mm = height_mm, dpi = 600L, panel_ids = c("a", "b", "c", "d", "e"))
+dir.create(file.path(study_dir, "output/logs"), recursive = TRUE, showWarnings = FALSE)
 writeLines(capture.output(sessionInfo()), file.path(study_dir, "output/logs/07a_fig2_lcm_progression_and_dissection.sessionInfo.txt"))
 cat("FIG2_RENDER_OK\n")

@@ -900,5 +900,6 @@ fig3 <- patchwork::wrap_plots(
 
 out_stem3 <- file.path(study_dir, "output/figures/Fig3_Biopsy_Sampling_Deconfounding_Forest")
 save_publication_figure(fig3, out_stem3, width_mm = width_mm, height_mm = height_mm, dpi = 600L, panel_ids = c("a", "b", "c", "d"))
+dir.create(file.path(study_dir, "output/logs"), recursive = TRUE, showWarnings = FALSE)
 writeLines(capture.output(sessionInfo()), file.path(study_dir, "output/logs/07b_fig3_sampling_deconfounding_forest.sessionInfo.txt"))
 cat("FIG3_RENDER_OK\n")

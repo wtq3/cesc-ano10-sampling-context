@@ -945,5 +945,6 @@ figs1 <- patchwork::wrap_plots(
 
 out_stems1 <- file.path(study_dir, "output/figures/FigS1_scRNA_Denominator_and_Simplex_Sensitivity")
 save_publication_figure(figs1, out_stems1, width_mm = width_mm, height_mm = 124.0, dpi = 600L, panel_ids = c("a", "b", "c", "d"))
+dir.create(file.path(study_dir, "output/logs"), recursive = TRUE, showWarnings = FALSE)
 writeLines(capture.output(sessionInfo()), file.path(study_dir, "output/logs/07c_fig4_donor_scrna_and_visium_context.sessionInfo.txt"))
 cat("FIG4_AND_FIGS1_RENDER_OK\n")
