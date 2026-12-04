@@ -1,0 +1,33 @@
+{
+  "scrna_qc": {
+    "min_features": 201,
+    "max_features": 6000,
+    "max_pct_mt": 20.0
+  },
+  "compartment_markers": {
+    "epithelial_12": ["EPCAM", "KRT5", "KRT14", "KRT13", "KRT4", "KRT6A", "KRT15", "KRT17", "KRT18", "KRT19", "SFN", "CDH1"],
+    "immune_9": ["PTPRC", "CD3D", "CD3E", "NKG7", "CD79A", "MS4A1", "CD68", "CD14", "LYZ"],
+    "stromal_9": ["COL1A1", "COL1A2", "DCN", "LUM", "ACTA2", "TAGLN", "PECAM1", "VWF", "CDH5"],
+    "endothelial_4": ["PECAM1", "VWF", "CDH5", "CLDN5"],
+    "caf_6": ["COL1A1", "COL1A2", "DCN", "LUM", "ACTA2", "TAGLN"]
+  },
+  "fine_subcluster_markers": {
+    "Endothelial": ["PECAM1", "VWF", "CDH5", "CLDN5", "ACKR1"],
+    "Pericyte_SMC": ["RGS5", "MCAM", "NOTCH3", "MYH11", "TAGLN"],
+    "myCAF": ["FAP", "POSTN", "COL11A1", "MMP11", "COL1A1", "ACTA2"],
+    "iCAF": ["DCN", "LUM", "APOD", "CFD", "CXCL12", "C3"],
+    "Cycling_Keratinocyte": ["MKI67", "TOP2A", "UBE2C", "NUSAP1", "CDK1"],
+    "Diff_Keratinocyte": ["KRT4", "KRT13", "IVL", "SPRR1B", "KRTDAP", "SBSN"],
+    "Basal_Keratinocyte": ["KRT5", "KRT14", "KRT15", "TP63", "ITGB4"],
+    "Myeloid": ["CD68", "CD14", "LYZ", "C1QA", "TYROBP"],
+    "B_Plasma": ["CD79A", "MS4A1", "MZB1", "JCHAIN", "IGKC"],
+    "T_NK_Lymphoid": ["CD3D", "CD3E", "CD8A", "NKG7", "TRAC"]
+  },
+  "exploratory_epithelial_pathways_excluding_ano10": {
+    "Calcium_Homeostasis": ["ATP2A2", "ITPR1", "ITPR2", "ITPR3", "STIM1", "ORAI1", "CALM1", "CALR", "CANX"],
+    "Phospholipid_Remodeling": ["PLSCR1", "PLSCR3", "XKR8", "TMEM30A", "ATP8A1", "LPCAT1", "LPCAT3", "ACSL4"],
+    "ER_Proteostasis_UPR": ["HSPA5", "HSP90B1", "PDIA4", "XBP1", "ATF4", "DDIT3", "ERN1", "EIF2AK3"],
+    "Redox_Ferroptosis_Defense": ["GPX4", "SLC7A11", "FTH1", "FTL", "NFE2L2", "HMOX1", "NQO1", "TXNRD1"]
+  },
+  "trap_genes": ["EPCAM", "PTPRC", "KRT19", "CDH1", "CD3D", "PECAM1", "COL1A1"]
+}

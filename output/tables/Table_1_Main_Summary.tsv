@@ -1,0 +1,14 @@
+Analysis	Cohort (n)	Comparison	Estimate (95% CI)	P
+Invasive transition contrast (log2FC)	GSE63514 pure LCM (20 SCC, 40 CIN3)	SCC minus CIN3	-1.444 (-1.885 to -1.002)	4.70e-9
+Pre-invasive linear trend (log2/grade)	GSE63514 pure LCM (14 CIN1, 22 CIN2, 40 CIN3)	Per-grade ordinal slope across CIN1-CIN3	-0.179 (-0.450 to +0.091)	0.190
+Purity-adjusted LCM contrast (Cohen's d)	GSE63514 pure LCM (20 SCC, 24 Normal)	SCC minus Normal (purity-adjusted)	-3.767 (-4.421 to -3.113)	2.04e-14
+Combined-SCC sensitivity (Cohen's d)	GSE63514 all SCC (28 SCC, 24 Normal)	SCC minus Normal (purity-adjusted)	-3.192 (-3.770 to -2.613)	7.69e-15
+Within-cohort dissection mode (Cohen's d)	GSE63514 invasive SCC (8 whole-section, 20 LCM)	Whole-section minus LCM	+0.042 (-0.818 to +0.902)	0.936
+Purity-adjusted microdissected contrast (Cohen's d)	GSE9750 cryostat-microdissected (32 SCC, 21 Normal)	SCC minus Normal (purity-adjusted)	-1.612 (-2.202 to -1.021)	1.44e-6
+Purity-adjusted whole-biopsy contrast (Cohen's d)	GSE52903 whole biopsy (51 SCC, 17 Control)	SCC minus Control (purity-adjusted)	-0.53 (-1.13 to +0.07)	0.084
+Within-donor compartment contrast, ln(CP10K + 1)	GSE279998 primary SCC (12 donors)	Epithelial minus non-epithelial (donor-paired)	+0.0878 (+0.0342 to +0.1415)	0.00415
+Within-donor stromal contrast, ln(CP10K + 1)	GSE279998 primary SCC (12 donors)	Epithelial minus stromal (donor-paired)	-0.0917 (-0.1305 to -0.0529)	2.95e-4
+Standardized copy-number dosage slope (beta)	TCGA-CESC squamous (244 tumours, 429 chr3p genes)	Copy-number dosage slope (purity- and methylation-adjusted)	+0.5886 (SE 0.0499)	5.52e-25 (FDR)
+Standardized promoter methylation slope (beta)	TCGA-CESC squamous (244 tumours, 425 HM450 genes)	HM450 promoter methylation slope (CNV- and purity-adjusted)	-0.1896 (SE 0.0502)	9.09e-4 (FDR)
+Epithelial signature rank correlation (Spearman's rho)	GSE279998 primary SCC (12 donors)	Epithelial ANO10 vs S5-G ECM-remodeling score	-0.636	0.0261
+Crystal Chain A superposition (RMSD, Å)	PDB 5OC9 vs 6R65 (600 Cα atoms)	5OC9 vs 6R65 X-ray structures	0.546 Å (TM3-TM6 = 0.757 Å; TM7-TM8 = 0.182 Å)	—

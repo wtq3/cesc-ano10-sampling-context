@@ -1,0 +1,4 @@
+slide_id	histology_stage	n_qc_spots	n_epithelial_dom_spots	n_stromal_dom_spots	n_immune_dom_spots	mean_ano10_all_spots	mean_ano10_epi_dom	mean_ano10_stromal_dom	mean_stromal_weight	ols_stromal_z_slope_beta	within_slide_spearman_ano10_stromal	within_slide_spearman_ano10_epithelial
+GSM6360689_N	Normal_Cervix	1054	723	331	0	0.113798	0.111806	0.118148	0.418429	0.005609	0.004156	0.05264
+GSM6360690_HSIL	HSIL_Precancer	578	533	45	0	0.094425	0.084214	0.215372	0.309533	-0.001862	0.022543	-0.119607
+GSM6360691_SCC	Primary_SCC	1757	1644	73	40	0.151032	0.150599	0.147747	0.236352	0.005083	-0.044398	0.013415

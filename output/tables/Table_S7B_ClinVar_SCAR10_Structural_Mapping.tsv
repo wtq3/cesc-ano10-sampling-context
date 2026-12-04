@@ -1,0 +1,5 @@
+variant_id	hgvs_p	res_num	clinical_significance	structural_domain	resolved_in_5oc9	dist_to_nearest_Ca2_A	alphafold_plddt
+5003983	p.Pro17Ala	17	Uncertain significance	N-terminal ferredoxin-like cytosolic domain	1	30.05	91.38
+3369622	p.Asp113Asn	113	Uncertain significance	N-terminal ferredoxin-like cytosolic domain	1	40.75	76.62
+4795533	p.Gly165Ser	165	Uncertain significance	N-terminal ferredoxin-like cytosolic domain	1	30.41	92.25
+3369621	p.Trp186Arg	186	Uncertain significance	N-terminal ferredoxin-like cytosolic domain	1	15.27	83.81

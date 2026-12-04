@@ -1,0 +1,287 @@
+{
+  "schema": "pentad.reforge_analysis_plan/5.4",
+  "study_id": "cesc-ano10-reforged-v54",
+  "architecture_profile": "v5.4-Plus-Lean",
+  "native_vector_quant_engine": "R_4.6.1_direct_vector_zero_originpro_bridge",
+  "locked_before_stage_expression_and_hyeon_supplement_read": true,
+  "expression_read_count_at_freeze": 0,
+  "first_expression_read_utc": "",
+  "survival_analysis_permitted": false,
+  "forbidden_endpoints": [
+    "OS",
+    "PFS",
+    "DSS",
+    "DFI",
+    "RFS",
+    "Cox_PH",
+    "Kaplan_Meier",
+    "log_rank"
+  ],
+  "primary_hypothesis_family_m": 2,
+  "multiplicity_method": "Exact two-hypothesis Holm-Bonferroni procedure (stats::p.adjust(c(P_raw_H1, P_raw_H2), method = 'holm'), m = 2, two-sided family-wise alpha = 0.05) applied exclusively to the unique pre-locked test statistics of H1 and H2",
+  "preregistered_power_references": {
+    "method_feasibility_receipt": "stage0/method_feasibility_receipt.json (evaluates exact pure-LCM GSE63514 20v40, 40v14, and 20v24 subcohorts at conservative Holm step-1 alpha = 0.025, GSE9750 32v21, GSE279998 12v12 paired, and receipt-only GSE52903 declared_counts 51v17)",
+    "exact_h1_ordinal_and_h2_lcm_power_audit": "stage0/h1_h2_preregistered_power_audit.json (exact non-central t power for H1 n=76 [14 CIN1, 22 CIN2, 40 CIN3, df=74, S_xx=45.105263] ordinal OLS slope and exact limma::squeezeVar chi-square/normal conditional power integrals on 5-group residual df=115 across equal-prior r=1.0 and adverse upward-shrinkage r=4.0, d0=10 alongside ordinary two-group t df=58 for H2 n=20 pure-LCM SCC vs n=40 pure-LCM CIN3 at Holm step-1 alpha = 0.025 and step-2 alpha = 0.05)"
+  },
+  "non_circular_purity_markers_locked": {
+    "stromal_markers_8": [
+      "COL1A1",
+      "COL1A2",
+      "COL3A1",
+      "DCN",
+      "LUM",
+      "FAP",
+      "TAGLN",
+      "ACTA2"
+    ],
+    "immune_markers_7": [
+      "PTPRC",
+      "CD3D",
+      "CD3E",
+      "CD8A",
+      "MS4A1",
+      "CD68",
+      "ITGAM"
+    ],
+    "probe_collapse_rule": "max_iqr_locked_pre_compute_excluding_ANO1_to_ANO10_from_covariate_sets"
+  },
+  "three_tier_epistemic_narrative_stratification": {
+    "TIER_CONFIRMATORY_BLIND": {
+      "members": [
+        "H1: GSE63514 76 pure-LCM pre-invasive CIN1/CIN2/CIN3 ordinal OLS slope",
+        "H3: TCGA-CESC-SCC GRCh38 chr3p (0-90.9 Mb) 429-gene standardized cis-CNV mid-rank percentile",
+        "H4: Hyeon 2025 public supplement 12-donor subtype cross-tabulation & total-vs-epithelial pseudobulk decoupling"
+      ],
+      "rule": "Stage-resolved CIN1-3 expression, TCGA chr3p arm-wide 429-gene slopes, and Hyeon 2025 supplement tables have expression_read_count == 0 at freeze."
+    },
+    "TIER_PRELOCKED_REANCHOR": {
+      "members": [
+        "H2: Unique primary contrast pure-LCM invasive SCC (n=20) minus pure-LCM CIN3 (n=40) in GSE63514 (with corroborative pure-LCM SCC vs Normal in GSE63514 [20v24] & GSE9750 [32v21], n=8 whole-section SCC dissection sensitivity, and receipt-only GSE52903 aggregate)"
+      ],
+      "rule": "Governed by Holm-Bonferroni m = 2 on unique input P_raw_H2; GSE52903 strictly consumed from stage0/inherited_validation_receipt.json allowed_aggregate_metrics (zero GSE52903 sample header parsing, never termed independent validation)."
+    },
+    "TIER_MECHANISTIC_CONSISTENCY": {
+      "members": [
+        "Ace 1: GSE279998 12-donor single-cell linear CPM 3-endmember forward biopsy retention barycentric simplex phase diagram (Fig 3c-d, Fig S1c-d)",
+        "Ace 2a: R nlme::lme donor random-intercept fine-grained subcluster hierarchy (Fig 4b)",
+        "Ace 2b: GSE208654 Visium 3,389-spot raw vs spot-stromal-score-adjusted residual stromal-border distance gradient (Fig 4d)"
+      ],
+      "rule": "Derived from discovery datasets previously inspected in the parent study; governed by pre-written quantitative self-consistency criteria locked prior to execution; strictly forbidden from being termed validation anywhere in Results, Figures, or Tables."
+    }
+  },
+  "hpa_zero_third_party_microscopy_image_lock": {
+    "lock_enforced": true,
+    "zero_raster_microscopy_rule": "Across main figures (Fig 1-6), supplementary figures (Fig S1-S2), graphical abstract, and post-PI-4 Stage B pure-vector redraw, downloading, screenshotting, cropping, pasting, or tracing any HPA or third-party IHC/IF microscopy photographs (JPEG/PNG/TIFF) is strictly forbidden.",
+    "sandbox_json_metadata_protocol": "Execute ONLY after Gate #1 inside <P>/work/plugin_sandbox/ via hpa_cli.py after dynamically verifying ANO10 -> ENSG00000160746 via resolve-ensembl-id ANO10 and ensembl-database. Extract structured JSON discrete metadata only (HPA version, query date, antibody ID, female target-organ normal cervix & cervical cancer discrete IHC staining grade, RNA_protein_agreement.reliability; RNA nTPM in a strictly separate column; zero conversion of discrete IHC grades into percentages and zero invented sample denominators).",
+    "rendering_and_citation_rule": "Rendered by R 4.6.1 as a 100% original pure-vector annotation tile in Fig 5d with 3-state provenance (RETRIEVED / NO_MATCH_UNCONFIRMED / TECH_FAILURE); if antibody reliability is Uncertain or records are absent, explicitly label unconfirmed in both figure and prose; cite Uhlen et al. (Science 2015) + exact HPA release version; refer throughout strictly as external public atlas reference annotation, NEVER experimental validation."
+  },
+  "v54_plus_lean_four_aces": {
+    "ace_1_forward_biopsy_simplex_bridge": {
+      "modules": [
+        "M2_purity_confounder_control",
+        "M5_scrna_spatial_compartment"
+      ],
+      "target_panels": [
+        "Fig3c",
+        "Fig3d",
+        "FigS1c",
+        "FigS1d"
+      ],
+      "epistemic_narrative_tier": "TIER_MECHANISTIC_CONSISTENCY",
+      "donor_and_cell_denominator_closure": "GSE279998 12 treatment-naive primary SCC donors; 111,374 QC cells = 26,870 strict Epithelial + 79,974 pooled Non-Epithelial (68,428 [85.56%] Immune + 9,521 [11.91%: 7,131 Stromal_CAF + 2,390 Endothelial] + 2,025 [2.53%] minor lineage boundary) + 4,530 threshold-boundary excluded (1,714 double-positive ties + 2,816 low-marker unassigned)",
+      "mixture_model_formula": "Donor-level linear CPM 3-endmember forward model Y_{g,j}(f_g) = log2(f_E * C_{E,g,j} + f_S * C_{S,g,j} + f_I * C_{I,g,j} + c0) with c0 = 1.0 CPM on barycentric simplex f_E + f_S + f_I = 1 (Stromal = Endothelial + CAF), evaluating apparent contrast, exact OLS OVB shift, and purity retention ratio R(f_T, f_N) without free-parameter fitting",
+      "resampling_and_sensitivity": "Donor-cluster bootstrap B = 5000, seed = 20261129L, plus 12-donor leave-one-donor-out (LOO) jackknife envelope and 4-endmember (Epithelial / Endothelial / Stromal_CAF / Immune) sensitivity in Fig S1c",
+      "calibration_and_consistency_criteria": "GSE63514 pure-LCM explicitly labeled Calibration Anchor; pre-written self-consistency pass requires (1) symmetric high-purity regime f_E in [0.88, 0.96] predicted retention interval covering [95%, 105%] and (2) asymmetric whole-biopsy envelope (f_{S,T} < f_{S,N} and f_{I,T} > f_{I,N}) covering inherited GSE52903 43.4% retention; if non-covering, report cross-platform microarray-to-scRNA dynamic-range / normal-endmember identifiability boundary transparently in Fig S1d",
+      "gse52903_visual_lock": "Every GSE52903 number in Fig 3b and Fig 3d MUST be algebraically reproducible strictly from stage0/inherited_validation_receipt.json allowed_aggregate_metrics (zero unwhitelisted 4-decimal numbers): Fig 3b plots ONLY the receipt-authorized 2-decimal standardized Cohen's d attenuation bar Delta_d = cohen_d_unadj - cohen_d_purity_adj = -1.22 - (-0.53) = -0.69 (paired with 43.4% retention) alongside hollow dashed schematic boxes indicating single-cell-inferred expected signs (zero back-fitted component sub-bars); Fig 3d plots ONLY the 43.4% (purity_retention_ratio = 0.434) horizontal reference band (zero individual sample points)"
+    },
+    "ace_2_subcluster_lme_visium_residual_and_hyeon_audit": {
+      "modules": [
+        "M5_scrna_spatial_compartment",
+        "OI2_hyeon2025_subtype_crosstab"
+      ],
+      "target_panels": [
+        "Fig4b",
+        "Fig4d",
+        "Fig5c"
+      ],
+      "epistemic_narrative_tier": "TIER_MECHANISTIC_CONSISTENCY_AND_CONFIRMATORY_SUPPLEMENT",
+      "lme_subcluster_spec": "R nlme::lme donor random-intercept model expr_log1p_cpm ~ subcluster + z_log1p_nCount + z_log1p_nFeature, random = ~ 1 | donor_id across fine subclusters (Endothelial, Pericyte_SMC, myCAF, iCAF, Basal/Cycling/Diff keratinocytes, lymphoid/myeloid) with >= 20 cells per donor x subcluster and >= 6 shared donors; BH-FDR across eligible subclusters",
+      "downgraded_to_table_s1": [
+        "Epithelial 4-pathway partial correlations (n = 12 donors, df = 8; low statistical power, archived in Table S1 exploratory section)"
+      ],
+      "visium_border_residual_spec": "GSE208654 3,389 QC spots (Normal 1,054; HSIL 578 with stromal-dominant mean once-rounded 0.194; Primary SCC 1,757); scipy.spatial.cKDTree micron distance from epithelial-predominant spots to stromal border binned at 0-100, 100-200, and >200 um, displaying side-by-side raw ANO10 gradient and spot-stromal-score-adjusted OLS residual gradient with within-slide spatial permutation envelope (B = 1000, seed = 20261129); strictly descriptive with zero cross-slide P-values",
+      "hyeon_2025_supplement_audit_spec": "Paper2Skill (paper_bundle.py verify --strict) audit of homologous Hyeon et al. 2025 (Mol Cancer 24:77, PMID 40087745, PMC11908047) public supplements for 12-donor subtype tags and total-tissue pseudobulk vs pure-epithelial pseudobulk ANO10 decoupling; report unconfirmed if absent; zero access to controlled dbGaP phs002916.v1.p1"
+    },
+    "ace_3_ano_family_specificity_and_chr3p_physical_track": {
+      "modules": [
+        "M1_disc_lcm_progression",
+        "OI1_tcga_chr3p_arm_control"
+      ],
+      "target_panels": [
+        "Fig2e",
+        "Fig5a",
+        "Fig5b"
+      ],
+      "ano_family_pure_lcm_spec": "Pure-LCM GSE63514 (GPL570) and GSE9750 (GPL96) ANO1-ANO10 standardized effect profile via ComplexHeatmap; max_iqr probe collapse locked pre-compute; uncovered family members rendered as cool-grey NA; descriptive specificity control outside m = 2; excludes out-of-scope 11q13 TCGA ANO1 mirror",
+      "tcga_chr3p_429_arm_spec": "TCGA-CESC histotype-verified primary squamous cell carcinoma GRCh38 chr3p (0-90.9 Mb) 429 expressed protein-coding genes standardized regression z(Y) ~ z(CNV) + z(Meth) + z(Purity), reporting ANO10 cis-CNV mid-rank empirical percentile (H3, 90th percentile cutoff) plus companion secondary BH-FDR CpG methylation slope, and physical Mb landmark track ordered VHL (10.14 Mb) -> TGFBR2 (30.61 Mb) -> CTNNB1 (41.20 Mb) -> ANO10 (43.37-43.65 Mb) -> SETD2 (47.02 Mb) -> RASSF1 (50.33 Mb) -> BAP1 (52.40 Mb) -> PBRM1 (52.54 Mb) -> FHIT (59.75-61.25 Mb); zero survival endpoints"
+    },
+    "ace_4_six_plugin_sandbox_and_pymol_crystal_annotation": {
+      "modules": [
+        "OI3_science_plugins_tristate_annot",
+        "M6_structure_5oc9_6r65"
+      ],
+      "target_panels": [
+        "Fig5d",
+        "FigS2"
+      ],
+      "selected_zero_key_plugins_max_6": [
+        "ensembl-database",
+        "human-protein-atlas-database",
+        "gtex-database",
+        "gnomad-database",
+        "clinvar-database",
+        "encode-ccres-database"
+      ],
+      "structure_and_msa_spec": "WSL2 headless PyMOL 3.1.0 ray-traced superposition of experimental human TMEM16K crystals PDB 5OC9 (3.20 A) vs 6R65 (3.50 A), dual coordinate-visible Ca2+ binding pockets, ClinVar SCAR10 pathogenic missense mapping, AlphaFold Q9NW15 terminal-loop pLDDT (Fig S2e), and EBI Clustal Omega ANO1-ANO10 Ca2+-pocket MSA (Fig S2f); zero ligand-free molecular docking"
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "title": "Intra-CIN pure-LCM ordinal progression slope in GSE63514",
+      "evidence_tag": "PRIMARY_HYPOTHESIS",
+      "epistemic_scope": "PREREGISTERED_BEFORE_STAGE_READ",
+      "epistemic_narrative_tier": "TIER_CONFIRMATORY_BLIND",
+      "cohort": "GSE63514",
+      "contrast_and_sample_counts": "Pure laser-capture microdissected pre-invasive cervical lesions ('dissection: laser-captured'): CIN1 (stage = 1, n = 14), CIN2 (stage = 2, n = 22), CIN3 (stage = 3, n = 40); total n = 76 independent pure-LCM specimens (df = 74)",
+      "unique_holm_input_test": "stats::lm(y_ano10 ~ stage_int) on the n = 76 pure-LCM CIN1/2/3 specimens using the single pre-locked max_iqr ANO10 probe on GPL570; P_raw_H1 is the exact two-sided t-test P-value on beta_H1 (df = 74)",
+      "statistical_model": "Ordinary least-squares linear trend regression of log2 ANO10 expression on ordered stage_int in {1, 2, 3}, adjusted jointly with P_raw_H2 via Holm-Bonferroni (m = 2, alpha = 0.05); H1_PASS := (beta_H1 < 0 AND P_Holm_H1 < 0.05)",
+      "falsification_threshold": "NOT H1_PASS, i.e., beta_H1 >= 0 OR P_Holm_H1 >= 0.05 (indicates absence of monotonic intra-CIN transcriptional loss prior to stromal invasion)"
+    },
+    {
+      "id": "H2",
+      "title": "Pure-LCM CIN3-to-invasive SCC transition in GSE63514 (unique primary Holm test) with corroborative pure-LCM normal contrasts & sampling-mode deconfounding",
+      "evidence_tag": "PRIMARY_HYPOTHESIS",
+      "epistemic_scope": "PREREGISTERED_BEFORE_STAGE_READ",
+      "epistemic_narrative_tier": "TIER_PRELOCKED_REANCHOR",
+      "cohort": "GSE63514 (unique primary Holm contrast: 20 pure-LCM SCC vs 40 pure-LCM CIN3) + corroborative GSE63514 pure-LCM SCC vs Normal (20 vs 24), GSE9750 pure-LCM SCC vs Normal (32 vs 21), and receipt-only GSE52903 aggregate (51 vs 17)",
+      "contrast_and_sample_counts": "Unique primary Holm contrast: GSE63514 pure-LCM invasive SCC ('dissection: laser captured', n = 20) minus pure-LCM CIN3 ('dissection: laser-captured', n = 40) within the 5-stratum pure-LCM GSE63514 design (Normal n=24, CIN1 n=14, CIN2 n=22, CIN3 n=40, pure-LCM SCC n=20; total n=120 pure-LCM specimens, strictly excluding 'dissection: whole section' SCC n=8 from the primary model). Corroborative secondary/sensitivity contrasts (excluded from the m=2 Holm vector): GSE63514 pure-LCM SCC vs Normal (20 vs 24), Welch t-test concordance, GSE9750 pure-LCM SCC vs Normal (32 vs 21), exact OLS OVB purity retention, STAT-P0-7 dissection-mode interaction (20 LCM vs 8 whole-section SCC), and receipt-only GSE52903 aggregate (43.4% retention, P = 0.084, Delta_d = -0.69, AUROC CI upper 0.957)",
+      "unique_holm_input_test": "limma::lmFit + limma::contrasts.fit + limma::eBayes(..., trend = FALSE, robust = FALSE) across the max_iqr-collapsed GPL570 gene matrix on the n = 120 pure-LCM GSE63514 specimens for the single contrast beta_H2 = mu(pure_LCM_SCC, n=20) - mu(pure_LCM_CIN3, n=40); P_raw_H2 is this exact two-sided moderated t-test P-value",
+      "statistical_model": "Two-sided limma moderated t-test for beta_H2 = mu(pure_LCM_SCC) - mu(pure_LCM_CIN3) adjusted jointly with P_raw_H1 via Holm-Bonferroni (m = 2, alpha = 0.05); H2_PASS := (beta_H2 < 0 AND P_Holm_H2 < 0.05). Corroborative Normal contrasts, Welch t-tests, OLS OVB decomposition, and STAT-P0-7 dissection interaction are reported as secondary/sensitivity evidence and NEVER substitute for P_raw_H2",
+      "falsification_threshold": "NOT H2_PASS, i.e., beta_H2 >= 0 OR P_Holm_H2 >= 0.05 (triggers Branch 4 immediate emit-stoploss)"
+    },
+    {
+      "id": "H3",
+      "title": "TCGA-CESC squamous cis-CNV dosage coupling conditioned on chr3p 429-gene whole-arm background (with companion CpG methylation secondary test)",
+      "evidence_tag": "SECONDARY_FDR",
+      "epistemic_scope": "PREREGISTERED_BEFORE_STAGE_READ",
+      "epistemic_narrative_tier": "TIER_CONFIRMATORY_BLIND",
+      "cohort": "TCGA-CESC (histotype-verified primary squamous cell carcinoma only; zero survival endpoints)",
+      "contrast_and_sample_counts": "Joint standardized OLS regression z(Y_g) = beta_CNV,g * z(CNV_g) + beta_Meth,g * z(Meth_g) + beta_Pur,g * z(Purity) + eps_g for log2(TPM+1) expression across all 429 expressed protein-coding genes on GRCh38 chr3p (0-90.9 Mb)",
+      "statistical_model": "H3_PASS := (beta_CNV(ANO10) > 0 AND BH_FDR_CNV(ANO10) < 0.05 AND chr3p_429_midrank_percentile(beta_CNV(ANO10)) >= 90.0), where BH_FDR_CNV is two-sided Benjamini-Hochberg FDR across the 429 chr3p cis-CNV slopes. Companion promoter CpG slope beta_Meth(ANO10), its 429-gene BH_FDR_Meth, and its chr3p mid-rank percentile are reported alongside as a secondary epigenetic metric without creating an unmapped dual-gate condition (zero OS/PFS/DSS/DFI/RFS tests)",
+      "falsification_threshold": "NOT H3_PASS, i.e., beta_CNV(ANO10) <= 0 OR BH_FDR_CNV(ANO10) >= 0.05 OR chr3p_429_midrank_percentile(beta_CNV(ANO10)) < 90.0 (rejects focal locus-specific cis-CNV outlier status in favor of passive chr3p arm-wide dosage background -> Branch 3 when H2_PASS holds)"
+    },
+    {
+      "id": "H4",
+      "title": "Hyeon 2025 cervical SCC molecular/microenvironmental subtype cross-tabulation & total-vs-epithelial pseudobulk decoupling",
+      "evidence_tag": "DESCRIPTIVE_CONTEXT",
+      "epistemic_scope": "PREREGISTERED_BEFORE_SUPPLEMENT_PARSE",
+      "epistemic_narrative_tier": "TIER_CONFIRMATORY_BLIND",
+      "cohort": "Hyeon 2025 published supplement (Mol Cancer 24:77, PMID 40087745; audited via Paper2Skill verify --strict; zero controlled dbGaP access)",
+      "contrast_and_sample_counts": "Audit public supplement for 12-donor subtype labels in homologous GSE279998 and cross-tabulate total-tissue pseudobulk vs pure-epithelial pseudobulk ANO10 expression (strictly excluding any OS/PFS survival columns)",
+      "statistical_model": "Two-sided Kruskal-Wallis / Wilcoxon rank-sum descriptive comparison across molecular subtypes and paired donor total-vs-epithelial pseudobulk decoupling with exact dual-parser supplement provenance",
+      "falsification_threshold": "If public supplement lacks donor subtype labels, gene-level ANO10, or pre-corrupted cells fail Paper2Skill audit, report directly as unconfirmed in Fig 5c and Table S1 without imputation"
+    },
+    {
+      "id": "H5",
+      "title": "Six-plugin zero-key sandboxed 3-state reference annotation (under HPA Zero Third-Party Microscopy Image Lock) & experimental PDB 5OC9/6R65 crystal domain context",
+      "evidence_tag": "DESCRIPTIVE_CONTEXT",
+      "epistemic_scope": "EXTERNAL_REFERENCE_ANNOTATION",
+      "epistemic_narrative_tier": "EXTERNAL_ATLAS_AND_CRYSTAL_REFERENCE",
+      "cohort": "Ensembl (ENSG00000160746) / HPA (JSON discrete metadata only; zero microscopy images) / GTEx / gnomAD / ClinVar / ENCODE cCREs + PDB (5OC9, 6R65) / AlphaFold (Q9NW15) / ClustalO",
+      "contrast_and_sample_counts": "HPA JSON discrete female cervical IHC grade vs separate RNA nTPM rendered as 100% original R vector grid (zero raster IHC/IF images), normal ectocervix/endocervix baseline (GTEx), pLI/LOEUF constraint (gnomAD), chr3p22.1 cCRE track (ENCODE), and human TMEM16K X-ray homodimer 5OC9 (3.20 A) & 6R65 (3.50 A) dual Ca2+ pockets + SCAR10 ClinVar missense mapping + ANO1-10 Ca2+-site MSA",
+      "statistical_model": "Deterministic 3-state provenance logging (RETRIEVED / NO_MATCH_UNCONFIRMED / TECH_FAILURE) via science_plugin_router.py inside work/plugin_sandbox/; zero ligand-free molecular docking; strictly termed external public atlas reference annotation",
+      "falsification_threshold": "Any database returning NO_MATCH_UNCONFIRMED or reliability=Uncertain is labeled unconfirmed verbatim in Fig 5d and prose without selective omission"
+    }
+  ],
+  "four_branch_falsification_exit_tree": {
+    "partition_invariant": "Mutually exclusive and collectively exhaustive partition across all 2^3 = 8 boolean truth states of (H2_PASS, H1_PASS, H3_PASS): B1 = {(T,T,T)}, B2 = {(T,F,T)}, B3 = {(T,T,F), (T,F,F)}, B4 = {(F,T,T), (F,T,F), (F,F,T), (F,F,F)}.",
+    "branch_1_progressive_lcm_and_chr3p_outlier": {
+      "condition": "H2_PASS == true AND H1_PASS == true AND H3_PASS == true",
+      "framing_action": "Report progressive pre-invasive-to-invasive epithelial ANO10 loss exceeding the 90th-percentile chr3p cis-CNV background (with BH_FDR_CNV < 0.05), masked and distorted in whole biopsies by opposing stromal/immune compartment biases."
+    },
+    "branch_2_invasion_boundary_step_without_intracin_gradient": {
+      "condition": "H2_PASS == true AND H1_PASS == false AND H3_PASS == true",
+      "framing_action": "Foreground flat intra-CIN trajectory honestly as an invasion-boundary step shift rather than gradual dysplasia progression, while reporting above-background chr3p cis-CNV coupling and cross-scale whole-biopsy composition bias decomposition."
+    },
+    "branch_3_passive_chr3p_arm_dosage_background": {
+      "condition": "H2_PASS == true AND H3_PASS == false (covers both H1_PASS == true and H1_PASS == false; intra-CIN slope trajectory is reported verbatim according to H1_PASS)",
+      "framing_action": "Explicitly attribute bulk copy-number coupling to broad chr3p arm-wide dosage background rather than focal ANO10-specific genomic selection (reporting exact intra-CIN trajectory per H1_PASS), while preserving the cross-scale biopsy composition deconfounding framework."
+    },
+    "branch_4_pure_lcm_invasive_null_or_reversal_stoploss": {
+      "condition": "H2_PASS == false (i.e., beta_H2 >= 0 OR P_Holm_H2 >= 0.05 on the unique primary pure-LCM SCC [n=20] minus pure-LCM CIN3 [n=40] limma contrast)",
+      "framing_action": "Halt narrative drafting immediately and invoke pentad_kernel.py emit-stoploss (Class-S ABORTED_ARCHIVED)."
+    }
+  },
+  "figure_panels": [
+    {
+      "panel_id": "Fig1",
+      "panel_role": "design",
+      "has_empirical_data_axes": false,
+      "dimensions_mm": [180.0, 105.0],
+      "max_words": 98,
+      "description": "Three-act study design & biopsy sampling deconfounding roadmap: (a) physical LCM vs whole-biopsy tissue capture, (b) D cap V = empty blind fence & counting-unit badges, (c) Holm m=2 + 8-state four-branch falsification partition + three-tier epistemic color strip"
+    },
+    {
+      "panel_id": "Fig2",
+      "panel_role": "primary_quant",
+      "has_empirical_data_axes": true,
+      "dimensions_mm": [180.0, 130.0],
+      "description": "Pure-LCM cervical squamous progression & family specificity (R native vector): (a) GSE63514 5-stage geom_sina, (b) H1 76-CIN ordinal OLS slope, (c) H2 unique primary pure-LCM SCC vs CIN3 (20v40) & corroborative pure-LCM SCC vs Normal contrasts in GSE63514 + GSE9750, (d) 20 LCM vs 8 whole-section SCC wide-CI sensitivity, (e) ANO1-ANO10 pure-LCM ComplexHeatmap with grey NA for uncovered probes"
+    },
+    {
+      "panel_id": "Fig3",
+      "panel_role": "sensitivity",
+      "has_empirical_data_axes": true,
+      "dimensions_mm": [180.0, 125.0],
+      "description": "Cross-scale biopsy composition deconfounding & forward simplex bridge (R native vector): (a) stratified forest plot WITHOUT pooled diamond (I2 = 94.8%), (b) exact OLS OVB components in GSE63514 vs receipt-authorized 2-decimal Delta_d = -0.69 bar (-1.22 minus -0.53) + hollow dashed single-cell-inferred sign boxes in inherited GSE52903, (c) 12-donor linear CPM 3-endmember barycentric simplex retention phase diagram, (d) 1D stromal/immune dilution slice (boot B=5000) with GSE63514 Calibration Anchor, GSE9750 98.2%, and GSE52903 43.4% horizontal reference band (zero individual points)"
+    },
+    {
+      "panel_id": "Fig4",
+      "panel_role": "primary_quant",
+      "has_empirical_data_axes": true,
+      "dimensions_mm": [180.0, 135.0],
+      "description": "Donor-level scRNA-seq subclusters & Visium stromal-border residual gradient (R native vector): (a) 12-donor 4-tier compartment paired hierarchy, (b) nlme::lme donor random-intercept fine-grained subclusters (>=20 cells, >=6 donors), (c) 3 Visium hex-lattice slides (GSE208654, 3,389 spots, HSIL stromal mean 0.194), (d) cKDTree border distance bins (0-100 / 100-200 / >200 um) comparing raw vs spot-stromal-score-adjusted residual ANO10 gradient (descriptive, zero cross-slide P-values)"
+    },
+    {
+      "panel_id": "Fig5",
+      "panel_role": "secondary_quant",
+      "has_empirical_data_axes": true,
+      "dimensions_mm": [180.0, 128.0],
+      "description": "TCGA chr3p 429-gene whole-arm control, Hyeon 2025 subtype decoupling & 100% original vector atlas grid (R native vector): (a) GRCh38 chr3p (0-90.9 Mb) physical track VHL->TGFBR2->CTNNB1->ANO10->SETD2->RASSF1->BAP1->PBRM1->FHIT, (b) 429-gene standardized cis-CNV/methylation slope ridgeline + ANO10 mid-rank pointer, (c) Hyeon 2025 subtype cross-tab & total vs pure-epithelial pseudobulk, (d) pure-vector 3-state reference grid (ENCODE cCRE / GTEx / HPA discrete JSON IHC grade vs separate nTPM / gnomAD; zero survival curves, zero third-party microscopy images)"
+    },
+    {
+      "panel_id": "Fig6",
+      "panel_role": "mechanism_model",
+      "has_empirical_data_axes": false,
+      "dimensions_mm": [180.0, 118.0],
+      "max_words": 108,
+      "description": "44%:56% two-opposing-hands cervical biopsy composition bias diagram (top: amplitude compression by high-ANO10 vascular/CAF stroma vs asymmetric leukocyte dilution) to ER-endosome contact TMEM16K Ca2+-activated homodimer scramblase working model (bottom) with solid observed vs dashed hypothesis lines"
+    },
+    {
+      "panel_id": "FigS1",
+      "panel_role": "sensitivity",
+      "has_empirical_data_axes": true,
+      "dimensions_mm": [180.0, 125.0],
+      "companion_of_script": "scripts/07c_fig4_donor_scrna_and_visium_context.R",
+      "description": "Single-cell denominator & forward-mixture sensitivity companion figure (R native vector, emitted via 07c without modifying study_contract.json): (a) 111,374-cell unit-exact denominator flow, (b) 3-way sum-UMI depth sensitivity, (c) 12-donor LOO jackknife & 4-endmember forward simplex sensitivity, (d) cross-platform microarray-to-scRNA identifiability boundary"
+    },
+    {
+      "panel_id": "FigS2",
+      "panel_role": "descriptive",
+      "has_empirical_data_axes": true,
+      "dimensions_mm": [180.0, 130.0],
+      "description": "Experimental TMEM16K crystal structure & family sequence conservation: (a-d) WSL2 headless PyMOL 3.1.0 ray-traced PDB 5OC9 (3.20 A) vs 6R65 (3.50 A) homodimer superposition & coordinate-visible dual Ca2+ pockets, (e) ClinVar SCAR10 pathogenic missense mapping & AlphaFold Q9NW15 terminal-loop pLDDT, (f) EBI ClustalO ANO1-ANO10 Ca2+-binding pocket MSA (zero ligand docking)"
+    }
+  ]
+}

@@ -1,0 +1,1091 @@
+{
+  "schema": "pentad.scrna_zhuyishixiang_spec/1.0",
+  "study_id": "cesc-ano10-reforged-v54",
+  "cohort": "GSE279998 (12 primary cervical SCC donors)",
+  "tissue_type": "solid_tumor_cervical_squamous_cell_carcinoma",
+  "generated_at_utc": "2026-12-01T09:17:13Z",
+  "totals": {
+    "raw_cells": 129427,
+    "qc_passed_cells": 111374,
+    "kept_cells": 106844,
+    "qc_dropped": 18053,
+    "doublet_dropped": 0,
+    "ambiguous_boundary": 4530,
+    "strict_epithelial": 26870,
+    "strict_stromal": 9521,
+    "strict_immune": 68428,
+    "minor_nonepi_boundary": 2025
+  },
+  "qc_thresholds": {
+    "min_nFeature": 201,
+    "max_nFeature": 6000,
+    "max_percent_mt": 20.0,
+    "solid_tumor_low_mt_justified": false
+  },
+  "doublet_audit": {
+    "ran": false,
+    "tool": "",
+    "allow_pass_with_limitation": true,
+    "limitation_reason": "Dedicated computational doublet callers (scDblFinder/Scrublet) were not deployed on GSE279998 under the frozen study contract; cell-type separation relied on strict mutually exclusive compartment scoring, 6,000-gene upper feature cap, donor-level pseudobulk aggregation, and sequencing-depth covariate adjustment, and non-deployment is transparently disclosed in Methods and Limitations."
+  },
+  "batch_integration": {
+    "mode": "donor_random_intercept_lme",
+    "uses_integrated_coordinates_for_de": false,
+    "rationale": "All compartment inferences use paired within-donor contrasts or nlme::lme with donor random intercepts on unintegrated counts."
+  },
+  "annotation_audit": {
+    "uses_automated_annotator": false,
+    "reference_tissue_scope": "cervical_scc_epithelial_stromal_immune",
+    "reference_covers_parenchyma_and_stroma": true,
+    "clusters": [
+      {
+        "cluster_id": "Endothelial",
+        "assigned_label": "Endothelial",
+        "n_cells": 2529,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 12,
+        "top1_score": 3.076,
+        "top2_score": 0.7453,
+        "score_margin": 2.3307,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "PECAM1",
+            "pct_1": 0.9375,
+            "pct_2": 0.1355,
+            "log2fc": 2.7336,
+            "mean_log1p_cp10k": 1.8462
+          },
+          {
+            "gene": "VWF",
+            "pct_1": 0.6655,
+            "pct_2": 0.0324,
+            "log2fc": 3.3355,
+            "mean_log1p_cp10k": 1.6388
+          },
+          {
+            "gene": "CDH5",
+            "pct_1": 0.5366,
+            "pct_2": 0.0042,
+            "log2fc": 1.4032,
+            "mean_log1p_cp10k": 0.6851
+          },
+          {
+            "gene": "CLDN5",
+            "pct_1": 0.5125,
+            "pct_2": 0.005,
+            "log2fc": 2.1841,
+            "mean_log1p_cp10k": 0.8806
+          },
+          {
+            "gene": "ACKR1",
+            "pct_1": 0.4081,
+            "pct_2": 0.0067,
+            "log2fc": 2.8345,
+            "mean_log1p_cp10k": 1.0033
+          }
+        ]
+      },
+      {
+        "cluster_id": "Pericyte_SMC",
+        "assigned_label": "Pericyte / SMC",
+        "n_cells": 1247,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 11,
+        "top1_score": 3.9581,
+        "top2_score": 2.8498,
+        "score_margin": 1.1083,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "RGS5",
+            "pct_1": 0.7354,
+            "pct_2": 0.0355,
+            "log2fc": 4.0697,
+            "mean_log1p_cp10k": 2.1467
+          },
+          {
+            "gene": "MCAM",
+            "pct_1": 0.6568,
+            "pct_2": 0.05,
+            "log2fc": 2.0452,
+            "mean_log1p_cp10k": 1.1242
+          },
+          {
+            "gene": "NOTCH3",
+            "pct_1": 0.6913,
+            "pct_2": 0.1109,
+            "log2fc": 1.7789,
+            "mean_log1p_cp10k": 1.0492
+          },
+          {
+            "gene": "MYH11",
+            "pct_1": 0.6006,
+            "pct_2": 0.0736,
+            "log2fc": 2.7622,
+            "mean_log1p_cp10k": 1.2655
+          },
+          {
+            "gene": "TAGLN",
+            "pct_1": 0.8645,
+            "pct_2": 0.0624,
+            "log2fc": 4.4749,
+            "mean_log1p_cp10k": 2.6396
+          },
+          {
+            "gene": "COL1A1",
+            "pct_1": 0.761,
+            "pct_2": 0.1126,
+            "log2fc": 1.5205,
+            "trap_check": true
+          }
+        ]
+      },
+      {
+        "cluster_id": "myCAF",
+        "assigned_label": "myCAF",
+        "n_cells": 3156,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 11,
+        "top1_score": 4.088,
+        "top2_score": 2.8629,
+        "score_margin": 1.2251,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "FAP",
+            "pct_1": 0.5957,
+            "pct_2": 0.0341,
+            "log2fc": 1.4823,
+            "mean_log1p_cp10k": 0.7648
+          },
+          {
+            "gene": "POSTN",
+            "pct_1": 0.5792,
+            "pct_2": 0.0144,
+            "log2fc": 2.9433,
+            "mean_log1p_cp10k": 1.2395
+          },
+          {
+            "gene": "COL11A1",
+            "pct_1": 0.1331,
+            "pct_2": 0.0024,
+            "log2fc": 0.5689,
+            "mean_log1p_cp10k": 0.1687
+          },
+          {
+            "gene": "MMP11",
+            "pct_1": 0.6122,
+            "pct_2": 0.0263,
+            "log2fc": 3.3052,
+            "mean_log1p_cp10k": 1.2827
+          },
+          {
+            "gene": "COL1A1",
+            "pct_1": 0.9788,
+            "pct_2": 0.0936,
+            "log2fc": 5.3709,
+            "mean_log1p_cp10k": 3.8364
+          },
+          {
+            "gene": "ACTA2",
+            "pct_1": 0.576,
+            "pct_2": 0.0977,
+            "log2fc": 2.8981,
+            "mean_log1p_cp10k": 1.1512
+          }
+        ]
+      },
+      {
+        "cluster_id": "iCAF",
+        "assigned_label": "iCAF",
+        "n_cells": 2589,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 12,
+        "top1_score": 4.1098,
+        "top2_score": 2.7611,
+        "score_margin": 1.3488,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "DCN",
+            "pct_1": 0.9517,
+            "pct_2": 0.0608,
+            "log2fc": 4.6102,
+            "mean_log1p_cp10k": 3.124
+          },
+          {
+            "gene": "LUM",
+            "pct_1": 0.9513,
+            "pct_2": 0.0679,
+            "log2fc": 4.3446,
+            "mean_log1p_cp10k": 3.0729
+          },
+          {
+            "gene": "APOD",
+            "pct_1": 0.4237,
+            "pct_2": 0.0153,
+            "log2fc": 2.7515,
+            "mean_log1p_cp10k": 0.6794
+          },
+          {
+            "gene": "CFD",
+            "pct_1": 0.3905,
+            "pct_2": 0.0796,
+            "log2fc": 1.6012,
+            "mean_log1p_cp10k": 0.6005
+          },
+          {
+            "gene": "CXCL12",
+            "pct_1": 0.5106,
+            "pct_2": 0.0145,
+            "log2fc": 1.5474,
+            "mean_log1p_cp10k": 0.6904
+          },
+          {
+            "gene": "C3",
+            "pct_1": 0.611,
+            "pct_2": 0.0691,
+            "log2fc": 2.3007,
+            "mean_log1p_cp10k": 1.0777
+          },
+          {
+            "gene": "COL1A1",
+            "pct_1": 0.8857,
+            "pct_2": 0.1009,
+            "log2fc": 2.6674,
+            "trap_check": true
+          }
+        ]
+      },
+      {
+        "cluster_id": "Cycling_Keratinocyte",
+        "assigned_label": "Cycling Keratinocyte",
+        "n_cells": 6020,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 12,
+        "top1_score": 2.3845,
+        "top2_score": 0.1815,
+        "score_margin": 2.2029,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "MKI67",
+            "pct_1": 0.6365,
+            "pct_2": 0.063,
+            "log2fc": 1.4308,
+            "mean_log1p_cp10k": 0.8168
+          },
+          {
+            "gene": "TOP2A",
+            "pct_1": 0.6877,
+            "pct_2": 0.0679,
+            "log2fc": 1.925,
+            "mean_log1p_cp10k": 1.0438
+          },
+          {
+            "gene": "UBE2C",
+            "pct_1": 0.4894,
+            "pct_2": 0.032,
+            "log2fc": 1.5255,
+            "mean_log1p_cp10k": 0.6504
+          },
+          {
+            "gene": "NUSAP1",
+            "pct_1": 0.7987,
+            "pct_2": 0.1801,
+            "log2fc": 1.806,
+            "mean_log1p_cp10k": 1.2718
+          },
+          {
+            "gene": "CDK1",
+            "pct_1": 0.5598,
+            "pct_2": 0.0572,
+            "log2fc": 1.21,
+            "mean_log1p_cp10k": 0.6351
+          },
+          {
+            "gene": "EPCAM",
+            "pct_1": 0.4678,
+            "pct_2": 0.1028,
+            "log2fc": 0.6875,
+            "trap_check": true
+          },
+          {
+            "gene": "KRT19",
+            "pct_1": 0.8949,
+            "pct_2": 0.3154,
+            "log2fc": 1.7731,
+            "trap_check": true
+          },
+          {
+            "gene": "CDH1",
+            "pct_1": 0.6601,
+            "pct_2": 0.1919,
+            "log2fc": 1.1823,
+            "trap_check": true
+          }
+        ]
+      },
+      {
+        "cluster_id": "Diff_Keratinocyte",
+        "assigned_label": "Diff. Keratinocyte",
+        "n_cells": 4975,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 11,
+        "top1_score": 3.3133,
+        "top2_score": 1.8994,
+        "score_margin": 1.4139,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "KRT4",
+            "pct_1": 0.5598,
+            "pct_2": 0.0299,
+            "log2fc": 2.5514,
+            "mean_log1p_cp10k": 1.1816
+          },
+          {
+            "gene": "KRT13",
+            "pct_1": 0.9502,
+            "pct_2": 0.1744,
+            "log2fc": 4.9996,
+            "mean_log1p_cp10k": 3.8469
+          },
+          {
+            "gene": "IVL",
+            "pct_1": 0.203,
+            "pct_2": 0.0045,
+            "log2fc": 0.3496,
+            "mean_log1p_cp10k": 0.1421
+          },
+          {
+            "gene": "SPRR1B",
+            "pct_1": 0.3767,
+            "pct_2": 0.0241,
+            "log2fc": 1.9258,
+            "mean_log1p_cp10k": 0.5484
+          },
+          {
+            "gene": "KRTDAP",
+            "pct_1": 0.0527,
+            "pct_2": 0.0056,
+            "log2fc": 0.7512,
+            "mean_log1p_cp10k": 0.0782
+          },
+          {
+            "gene": "SBSN",
+            "pct_1": 0.3108,
+            "pct_2": 0.0096,
+            "log2fc": 1.0176,
+            "mean_log1p_cp10k": 0.3548
+          },
+          {
+            "gene": "KRT19",
+            "pct_1": 0.8822,
+            "pct_2": 0.3221,
+            "log2fc": 2.2767,
+            "trap_check": true
+          },
+          {
+            "gene": "CDH1",
+            "pct_1": 0.7427,
+            "pct_2": 0.1927,
+            "log2fc": 1.3172,
+            "trap_check": true
+          }
+        ]
+      },
+      {
+        "cluster_id": "Basal_Keratinocyte",
+        "assigned_label": "Basal Keratinocyte",
+        "n_cells": 15875,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 12,
+        "top1_score": 2.5935,
+        "top2_score": 0.8567,
+        "score_margin": 1.7368,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "KRT5",
+            "pct_1": 0.7561,
+            "pct_2": 0.1993,
+            "log2fc": 2.3067,
+            "mean_log1p_cp10k": 1.8775
+          },
+          {
+            "gene": "KRT14",
+            "pct_1": 0.2219,
+            "pct_2": 0.0957,
+            "log2fc": 1.4061,
+            "mean_log1p_cp10k": 0.4234
+          },
+          {
+            "gene": "KRT15",
+            "pct_1": 0.6852,
+            "pct_2": 0.1782,
+            "log2fc": 2.2289,
+            "mean_log1p_cp10k": 1.6244
+          },
+          {
+            "gene": "TP63",
+            "pct_1": 0.5756,
+            "pct_2": 0.1197,
+            "log2fc": 1.4383,
+            "mean_log1p_cp10k": 0.8568
+          },
+          {
+            "gene": "ITGB4",
+            "pct_1": 0.4678,
+            "pct_2": 0.0813,
+            "log2fc": 0.6673,
+            "mean_log1p_cp10k": 0.4131
+          },
+          {
+            "gene": "EPCAM",
+            "pct_1": 0.4501,
+            "pct_2": 0.0655,
+            "log2fc": 0.824,
+            "trap_check": true
+          },
+          {
+            "gene": "KRT19",
+            "pct_1": 0.8311,
+            "pct_2": 0.2625,
+            "log2fc": 2.4686,
+            "trap_check": true
+          },
+          {
+            "gene": "CDH1",
+            "pct_1": 0.65,
+            "pct_2": 0.1419,
+            "log2fc": 1.2639,
+            "trap_check": true
+          }
+        ]
+      },
+      {
+        "cluster_id": "Myeloid",
+        "assigned_label": "Myeloid",
+        "n_cells": 8045,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 12,
+        "top1_score": 3.481,
+        "top2_score": 1.6871,
+        "score_margin": 1.7939,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "CD68",
+            "pct_1": 0.4855,
+            "pct_2": 0.0805,
+            "log2fc": 1.8869,
+            "mean_log1p_cp10k": 0.8218
+          },
+          {
+            "gene": "CD14",
+            "pct_1": 0.489,
+            "pct_2": 0.0365,
+            "log2fc": 2.2763,
+            "mean_log1p_cp10k": 0.9747
+          },
+          {
+            "gene": "LYZ",
+            "pct_1": 0.6513,
+            "pct_2": 0.0648,
+            "log2fc": 4.3093,
+            "mean_log1p_cp10k": 1.9623
+          },
+          {
+            "gene": "C1QA",
+            "pct_1": 0.4131,
+            "pct_2": 0.0346,
+            "log2fc": 3.3914,
+            "mean_log1p_cp10k": 1.153
+          },
+          {
+            "gene": "TYROBP",
+            "pct_1": 0.8725,
+            "pct_2": 0.131,
+            "log2fc": 2.9139,
+            "mean_log1p_cp10k": 2.2426
+          },
+          {
+            "gene": "PTPRC",
+            "pct_1": 0.8933,
+            "pct_2": 0.6473,
+            "log2fc": 0.0495,
+            "trap_check": true
+          }
+        ]
+      },
+      {
+        "cluster_id": "B_Plasma",
+        "assigned_label": "B / Plasma",
+        "n_cells": 26787,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 12,
+        "top1_score": 3.7535,
+        "top2_score": 1.009,
+        "score_margin": 2.7445,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "CD79A",
+            "pct_1": 0.3411,
+            "pct_2": 0.0331,
+            "log2fc": 1.253,
+            "mean_log1p_cp10k": 0.5112
+          },
+          {
+            "gene": "MS4A1",
+            "pct_1": 0.1549,
+            "pct_2": 0.0172,
+            "log2fc": 1.0877,
+            "mean_log1p_cp10k": 0.3056
+          },
+          {
+            "gene": "MZB1",
+            "pct_1": 0.325,
+            "pct_2": 0.0961,
+            "log2fc": 1.8525,
+            "mean_log1p_cp10k": 0.7815
+          },
+          {
+            "gene": "JCHAIN",
+            "pct_1": 0.2925,
+            "pct_2": 0.0786,
+            "log2fc": 2.2059,
+            "mean_log1p_cp10k": 0.6357
+          },
+          {
+            "gene": "IGKC",
+            "pct_1": 0.9933,
+            "pct_2": 0.7637,
+            "log2fc": 3.0669,
+            "mean_log1p_cp10k": 4.0206
+          },
+          {
+            "gene": "PTPRC",
+            "pct_1": 0.8827,
+            "pct_2": 0.5918,
+            "log2fc": 0.4849,
+            "trap_check": true
+          }
+        ]
+      },
+      {
+        "cluster_id": "T_NK_Lymphoid",
+        "assigned_label": "T / NK Lymphoid",
+        "n_cells": 33596,
+        "n_donors": 12,
+        "n_donors_ge20_cells": 12,
+        "top1_score": 3.2975,
+        "top2_score": 1.7539,
+        "score_margin": 1.5437,
+        "small_cluster_reviewed": true,
+        "excluded_from_primary_claim": false,
+        "exclusive_markers": [
+          {
+            "gene": "CD3D",
+            "pct_1": 0.8478,
+            "pct_2": 0.1837,
+            "log2fc": 2.0512,
+            "mean_log1p_cp10k": 1.8208
+          },
+          {
+            "gene": "CD3E",
+            "pct_1": 0.8233,
+            "pct_2": 0.1609,
+            "log2fc": 1.6422,
+            "mean_log1p_cp10k": 1.3658
+          },
+          {
+            "gene": "CD8A",
+            "pct_1": 0.4175,
+            "pct_2": 0.0543,
+            "log2fc": 1.3268,
+            "mean_log1p_cp10k": 0.6792
+          },
+          {
+            "gene": "NKG7",
+            "pct_1": 0.646,
+            "pct_2": 0.1331,
+            "log2fc": 2.2522,
+            "mean_log1p_cp10k": 1.5515
+          },
+          {
+            "gene": "TRAC",
+            "pct_1": 0.8073,
+            "pct_2": 0.1824,
+            "log2fc": 1.8575,
+            "mean_log1p_cp10k": 1.4833
+          },
+          {
+            "gene": "PTPRC",
+            "pct_1": 0.9885,
+            "pct_2": 0.5141,
+            "log2fc": 1.363,
+            "trap_check": true
+          }
+        ]
+      }
+    ]
+  },
+  "donors": [
+    {
+      "donor_id": "SCC1",
+      "gsm": "GSM8585384",
+      "raw_cells": 11076,
+      "qc_passed_cells": 8285,
+      "kept_cells": 8172,
+      "qc_dropped": 2791,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 113,
+      "n_epi": 6149,
+      "n_nonepi": 2023,
+      "n_stromal_strict": 410,
+      "n_immune_strict": 1595,
+      "n_minor_boundary": 18,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 884.2,
+        "p50": 3941.0,
+        "p95": 5694.0
+      },
+      "nCount_quantiles": {
+        "p05": 1768.2,
+        "p50": 12544.0,
+        "p95": 24636.6
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.675,
+        "p50": 4.497,
+        "p95": 12.116
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.972,
+        "p50": 4.615,
+        "p95": 14.989
+      }
+    },
+    {
+      "donor_id": "SCC2",
+      "gsm": "GSM8585385",
+      "raw_cells": 11138,
+      "qc_passed_cells": 8399,
+      "kept_cells": 8187,
+      "qc_dropped": 2739,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 212,
+      "n_epi": 4374,
+      "n_nonepi": 3813,
+      "n_stromal_strict": 113,
+      "n_immune_strict": 3648,
+      "n_minor_boundary": 52,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 570.0,
+        "p50": 2717.0,
+        "p95": 5697.0
+      },
+      "nCount_quantiles": {
+        "p05": 1000.9,
+        "p50": 7114.0,
+        "p95": 29923.1
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.292,
+        "p50": 3.875,
+        "p95": 12.026
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.381,
+        "p50": 4.295,
+        "p95": 15.499
+      }
+    },
+    {
+      "donor_id": "SCC3",
+      "gsm": "GSM8585386",
+      "raw_cells": 9105,
+      "qc_passed_cells": 7658,
+      "kept_cells": 7322,
+      "qc_dropped": 1447,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 336,
+      "n_epi": 3228,
+      "n_nonepi": 4094,
+      "n_stromal_strict": 568,
+      "n_immune_strict": 3448,
+      "n_minor_boundary": 78,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 574.85,
+        "p50": 1971.0,
+        "p95": 5540.15
+      },
+      "nCount_quantiles": {
+        "p05": 890.0,
+        "p50": 4582.5,
+        "p95": 21698.9
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.67,
+        "p50": 3.575,
+        "p95": 12.449
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.762,
+        "p50": 3.996,
+        "p95": 14.53
+      }
+    },
+    {
+      "donor_id": "SCC4",
+      "gsm": "GSM8585387",
+      "raw_cells": 8952,
+      "qc_passed_cells": 7270,
+      "kept_cells": 7156,
+      "qc_dropped": 1682,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 114,
+      "n_epi": 2813,
+      "n_nonepi": 4343,
+      "n_stromal_strict": 258,
+      "n_immune_strict": 4048,
+      "n_minor_boundary": 37,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 914.45,
+        "p50": 2552.0,
+        "p95": 5568.55
+      },
+      "nCount_quantiles": {
+        "p05": 1624.05,
+        "p50": 6171.5,
+        "p95": 22801.65
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.692,
+        "p50": 3.663,
+        "p95": 14.375
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.864,
+        "p50": 4.01,
+        "p95": 24.026
+      }
+    },
+    {
+      "donor_id": "SCC5",
+      "gsm": "GSM8585388",
+      "raw_cells": 10666,
+      "qc_passed_cells": 8913,
+      "kept_cells": 8576,
+      "qc_dropped": 1753,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 337,
+      "n_epi": 2956,
+      "n_nonepi": 5620,
+      "n_stromal_strict": 535,
+      "n_immune_strict": 4975,
+      "n_minor_boundary": 110,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 581.0,
+        "p50": 2151.0,
+        "p95": 5493.6
+      },
+      "nCount_quantiles": {
+        "p05": 1107.6,
+        "p50": 5495.0,
+        "p95": 27715.6
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.236,
+        "p50": 2.858,
+        "p95": 9.364
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.286,
+        "p50": 3.171,
+        "p95": 12.352
+      }
+    },
+    {
+      "donor_id": "SCC6",
+      "gsm": "GSM8585389",
+      "raw_cells": 13127,
+      "qc_passed_cells": 12181,
+      "kept_cells": 11673,
+      "qc_dropped": 946,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 508,
+      "n_epi": 1040,
+      "n_nonepi": 10633,
+      "n_stromal_strict": 514,
+      "n_immune_strict": 9935,
+      "n_minor_boundary": 184,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 531.0,
+        "p50": 2308.0,
+        "p95": 4849.0
+      },
+      "nCount_quantiles": {
+        "p05": 996.0,
+        "p50": 5915.0,
+        "p95": 21032.0
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.18,
+        "p50": 2.43,
+        "p95": 7.123
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.191,
+        "p50": 2.545,
+        "p95": 10.202
+      }
+    },
+    {
+      "donor_id": "SCC7",
+      "gsm": "GSM8585390",
+      "raw_cells": 14203,
+      "qc_passed_cells": 13618,
+      "kept_cells": 12269,
+      "qc_dropped": 585,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 1349,
+      "n_epi": 1190,
+      "n_nonepi": 11079,
+      "n_stromal_strict": 1014,
+      "n_immune_strict": 9212,
+      "n_minor_boundary": 853,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 500.85,
+        "p50": 2039.5,
+        "p95": 4611.0
+      },
+      "nCount_quantiles": {
+        "p05": 940.85,
+        "p50": 7905.0,
+        "p95": 27830.85
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.158,
+        "p50": 1.753,
+        "p95": 6.376
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.164,
+        "p50": 1.821,
+        "p95": 8.244
+      }
+    },
+    {
+      "donor_id": "SCC8",
+      "gsm": "GSM8585391",
+      "raw_cells": 7608,
+      "qc_passed_cells": 5290,
+      "kept_cells": 4983,
+      "qc_dropped": 2318,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 307,
+      "n_epi": 1550,
+      "n_nonepi": 3433,
+      "n_stromal_strict": 1549,
+      "n_immune_strict": 1793,
+      "n_minor_boundary": 91,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 360.0,
+        "p50": 2619.0,
+        "p95": 5538.1
+      },
+      "nCount_quantiles": {
+        "p05": 605.45,
+        "p50": 8001.5,
+        "p95": 34874.55
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.193,
+        "p50": 3.412,
+        "p95": 14.757
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.276,
+        "p50": 4.658,
+        "p95": 25.664
+      }
+    },
+    {
+      "donor_id": "SCC9",
+      "gsm": "GSM8585392",
+      "raw_cells": 12253,
+      "qc_passed_cells": 10789,
+      "kept_cells": 10268,
+      "qc_dropped": 1464,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 521,
+      "n_epi": 709,
+      "n_nonepi": 9559,
+      "n_stromal_strict": 312,
+      "n_immune_strict": 9170,
+      "n_minor_boundary": 77,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 385.0,
+        "p50": 2103.0,
+        "p95": 4504.0
+      },
+      "nCount_quantiles": {
+        "p05": 997.4,
+        "p50": 5249.0,
+        "p95": 23512.6
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.276,
+        "p50": 3.149,
+        "p95": 11.484
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.282,
+        "p50": 3.328,
+        "p95": 28.774
+      }
+    },
+    {
+      "donor_id": "SCC10",
+      "gsm": "GSM8585393",
+      "raw_cells": 11188,
+      "qc_passed_cells": 10374,
+      "kept_cells": 10158,
+      "qc_dropped": 814,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 216,
+      "n_epi": 1385,
+      "n_nonepi": 8773,
+      "n_stromal_strict": 1732,
+      "n_immune_strict": 6949,
+      "n_minor_boundary": 92,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 624.0,
+        "p50": 2355.0,
+        "p95": 4978.05
+      },
+      "nCount_quantiles": {
+        "p05": 1175.65,
+        "p50": 5949.5,
+        "p95": 19717.2
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.41,
+        "p50": 3.906,
+        "p95": 11.807
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.46,
+        "p50": 4.016,
+        "p95": 13.637
+      }
+    },
+    {
+      "donor_id": "SCC11",
+      "gsm": "GSM8585394",
+      "raw_cells": 8187,
+      "qc_passed_cells": 7462,
+      "kept_cells": 7253,
+      "qc_dropped": 725,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 209,
+      "n_epi": 347,
+      "n_nonepi": 6906,
+      "n_stromal_strict": 861,
+      "n_immune_strict": 5804,
+      "n_minor_boundary": 241,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 519.0,
+        "p50": 2440.5,
+        "p95": 4881.9
+      },
+      "nCount_quantiles": {
+        "p05": 899.0,
+        "p50": 6728.0,
+        "p95": 21942.8
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.28,
+        "p50": 2.526,
+        "p95": 8.601
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.302,
+        "p50": 2.699,
+        "p95": 12.379
+      }
+    },
+    {
+      "donor_id": "SCC12",
+      "gsm": "GSM8585395",
+      "raw_cells": 11924,
+      "qc_passed_cells": 11135,
+      "kept_cells": 10827,
+      "qc_dropped": 789,
+      "doublet_dropped": 0,
+      "ambiguous_boundary": 308,
+      "n_epi": 1129,
+      "n_nonepi": 9698,
+      "n_stromal_strict": 1655,
+      "n_immune_strict": 7851,
+      "n_minor_boundary": 192,
+      "high_drop_justified_with_loo": false,
+      "high_drop_justification": "",
+      "nFeature_quantiles": {
+        "p05": 792.0,
+        "p50": 2108.0,
+        "p95": 4940.6
+      },
+      "nCount_quantiles": {
+        "p05": 1450.7,
+        "p50": 4980.0,
+        "p95": 24824.3
+      },
+      "percent_mt_quantiles": {
+        "p05": 0.23,
+        "p50": 1.659,
+        "p95": 5.596
+      },
+      "raw_percent_mt_quantiles": {
+        "p05": 0.233,
+        "p50": 1.698,
+        "p95": 5.861
+      }
+    }
+  ]
+}

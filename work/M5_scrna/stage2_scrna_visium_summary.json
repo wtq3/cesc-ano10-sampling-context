@@ -1,0 +1,203 @@
+{
+  "gse279998_denominator_closure": {
+    "total_qc_cells": 111374,
+    "strict_epithelial": 26870,
+    "pooled_nonepithelial": 79974,
+    "strict_immune": 68428,
+    "strict_stromal": 9521,
+    "endothelial": 2390,
+    "stromal_caf": 7131,
+    "minor_boundary_within_nonepi": 2025,
+    "tie_excluded": 1714,
+    "low_marker_excluded": 2816
+  },
+  "paired_epi_minus_nonepi": {
+    "n_donors": 12,
+    "mean_diff": 0.08784900000000001,
+    "sd_diff": 0.08447845606909599,
+    "ci95_low": 0.03417394978141524,
+    "ci95_high": 0.14152405021858477,
+    "t_stat": 3.602313263624648,
+    "p_paired_t": 0.004153068589103878,
+    "p_wilcoxon": 0.00927734375,
+    "n_positive": 10,
+    "n_negative": 2
+  },
+  "paired_epi_minus_immune": {
+    "n_donors": 12,
+    "mean_diff": 0.11752391666666667,
+    "sd_diff": 0.075625611669903,
+    "ci95_low": 0.06947369542596174,
+    "ci95_high": 0.1655741379073716,
+    "t_stat": 5.383292518932919,
+    "p_paired_t": 0.000222237553014599,
+    "p_wilcoxon": 0.00048828125,
+    "n_positive": 12,
+    "n_negative": 0
+  },
+  "paired_epi_minus_stromal": {
+    "n_donors": 12,
+    "mean_diff": -0.09172049999999998,
+    "sd_diff": 0.061105691161075386,
+    "ci95_low": -0.1305452038869818,
+    "ci95_high": -0.05289579611301817,
+    "t_stat": -5.199665140088249,
+    "p_paired_t": 0.0002946318356364764,
+    "p_wilcoxon": 0.00048828125,
+    "n_positive": 0,
+    "n_negative": 12
+  },
+  "compartment_means_log1p_cp10k": {
+    "Stromal": 0.295204,
+    "Epithelial": 0.203484,
+    "Immune": 0.08596
+  },
+  "visium_slide_summaries": [
+    {
+      "slide_id": "GSM6360689_N",
+      "histology_stage": "Normal_Cervix",
+      "n_qc_spots": 1054,
+      "n_epithelial_dom_spots": 723,
+      "n_stromal_dom_spots": 331,
+      "n_immune_dom_spots": 0,
+      "mean_ano10_all_spots": 0.113798,
+      "mean_ano10_epi_dom": 0.111806,
+      "mean_ano10_stromal_dom": 0.118148,
+      "mean_stromal_weight": 0.418429,
+      "ols_stromal_z_slope_beta": 0.005609,
+      "within_slide_spearman_ano10_stromal": 0.004156,
+      "within_slide_spearman_ano10_epithelial": 0.05264
+    },
+    {
+      "slide_id": "GSM6360690_HSIL",
+      "histology_stage": "HSIL_Precancer",
+      "n_qc_spots": 578,
+      "n_epithelial_dom_spots": 533,
+      "n_stromal_dom_spots": 45,
+      "n_immune_dom_spots": 0,
+      "mean_ano10_all_spots": 0.094425,
+      "mean_ano10_epi_dom": 0.084214,
+      "mean_ano10_stromal_dom": 0.215372,
+      "mean_stromal_weight": 0.309533,
+      "ols_stromal_z_slope_beta": -0.001862,
+      "within_slide_spearman_ano10_stromal": 0.022543,
+      "within_slide_spearman_ano10_epithelial": -0.119607
+    },
+    {
+      "slide_id": "GSM6360691_SCC",
+      "histology_stage": "Primary_SCC",
+      "n_qc_spots": 1757,
+      "n_epithelial_dom_spots": 1644,
+      "n_stromal_dom_spots": 73,
+      "n_immune_dom_spots": 40,
+      "mean_ano10_all_spots": 0.151032,
+      "mean_ano10_epi_dom": 0.150599,
+      "mean_ano10_stromal_dom": 0.147747,
+      "mean_stromal_weight": 0.236352,
+      "ols_stromal_z_slope_beta": 0.005083,
+      "within_slide_spearman_ano10_stromal": -0.044398,
+      "within_slide_spearman_ano10_epithelial": 0.013415
+    }
+  ],
+  "visium_border_bins": [
+    {
+      "slide_id": "GSM6360689_N",
+      "histology_stage": "Normal_Cervix",
+      "distance_bin": "0_to_100_um",
+      "n_non_stromal_spots": 426,
+      "mean_raw_ano10_log1p_cp10k": 0.117124,
+      "se_raw_ano10": 0.013942,
+      "mean_stromal_adjusted_ano10": 0.11886,
+      "se_stromal_adjusted_ano10": 0.013945,
+      "mean_spot_stromal_weight": 0.402209
+    },
+    {
+      "slide_id": "GSM6360689_N",
+      "histology_stage": "Normal_Cervix",
+      "distance_bin": "100_to_200_um",
+      "n_non_stromal_spots": 196,
+      "mean_raw_ano10_log1p_cp10k": 0.119198,
+      "se_raw_ano10": 0.019937,
+      "mean_stromal_adjusted_ano10": 0.122902,
+      "se_stromal_adjusted_ano10": 0.01996,
+      "mean_spot_stromal_weight": 0.373971
+    },
+    {
+      "slide_id": "GSM6360689_N",
+      "histology_stage": "Normal_Cervix",
+      "distance_bin": "gt_200_um",
+      "n_non_stromal_spots": 101,
+      "mean_raw_ano10_log1p_cp10k": 0.075033,
+      "se_raw_ano10": 0.021681,
+      "mean_stromal_adjusted_ano10": 0.080155,
+      "se_stromal_adjusted_ano10": 0.021698,
+      "mean_spot_stromal_weight": 0.359324
+    },
+    {
+      "slide_id": "GSM6360690_HSIL",
+      "histology_stage": "HSIL_Precancer",
+      "distance_bin": "0_to_100_um",
+      "n_non_stromal_spots": 26,
+      "mean_raw_ano10_log1p_cp10k": 0.132257,
+      "se_raw_ano10": 0.050206,
+      "mean_stromal_adjusted_ano10": 0.134005,
+      "se_stromal_adjusted_ano10": 0.050201,
+      "mean_spot_stromal_weight": 0.400268
+    },
+    {
+      "slide_id": "GSM6360690_HSIL",
+      "histology_stage": "HSIL_Precancer",
+      "distance_bin": "100_to_200_um",
+      "n_non_stromal_spots": 24,
+      "mean_raw_ano10_log1p_cp10k": 0.090934,
+      "se_raw_ano10": 0.044738,
+      "mean_stromal_adjusted_ano10": 0.091918,
+      "se_stromal_adjusted_ano10": 0.044742,
+      "mean_spot_stromal_weight": 0.361006
+    },
+    {
+      "slide_id": "GSM6360690_HSIL",
+      "histology_stage": "HSIL_Precancer",
+      "distance_bin": "gt_200_um",
+      "n_non_stromal_spots": 483,
+      "mean_raw_ano10_log1p_cp10k": 0.081294,
+      "se_raw_ano10": 0.014979,
+      "mean_stromal_adjusted_ano10": 0.080891,
+      "se_stromal_adjusted_ano10": 0.014973,
+      "mean_spot_stromal_weight": 0.290557
+    },
+    {
+      "slide_id": "GSM6360691_SCC",
+      "histology_stage": "Primary_SCC",
+      "distance_bin": "0_to_100_um",
+      "n_non_stromal_spots": 87,
+      "mean_raw_ano10_log1p_cp10k": 0.150886,
+      "se_raw_ano10": 0.02967,
+      "mean_stromal_adjusted_ano10": 0.145615,
+      "se_stromal_adjusted_ano10": 0.029659,
+      "mean_spot_stromal_weight": 0.296412
+    },
+    {
+      "slide_id": "GSM6360691_SCC",
+      "histology_stage": "Primary_SCC",
+      "distance_bin": "100_to_200_um",
+      "n_non_stromal_spots": 89,
+      "mean_raw_ano10_log1p_cp10k": 0.138803,
+      "se_raw_ano10": 0.027961,
+      "mean_stromal_adjusted_ano10": 0.136716,
+      "se_stromal_adjusted_ano10": 0.027961,
+      "mean_spot_stromal_weight": 0.260183
+    },
+    {
+      "slide_id": "GSM6360691_SCC",
+      "histology_stage": "Primary_SCC",
+      "distance_bin": "gt_200_um",
+      "n_non_stromal_spots": 1508,
+      "mean_raw_ano10_log1p_cp10k": 0.151922,
+      "se_raw_ano10": 0.008212,
+      "mean_stromal_adjusted_ano10": 0.153019,
+      "se_stromal_adjusted_ano10": 0.00821,
+      "mean_spot_stromal_weight": 0.224376
+    }
+  ]
+}
