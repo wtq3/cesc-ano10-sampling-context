@@ -138,16 +138,16 @@ p2b <- ggplot() +
 r_h2  <- df_g63[df_g63$contrast_id == "H2_SCC_LCM_minus_CIN3_LCM", ]
 r_c3n <- df_g63[df_g63$contrast_id == "CIN3_LCM_minus_Normal_LCM", ]
 r_sn  <- df_g63[df_g63$contrast_id == "SCC_LCM_minus_Normal_LCM", ]
-r_97  <- df_ovb[df_ovb$cohort_subset == "GSE9750_Microdissected_32v21" & df_ovb$marker_panel == "Unified_8plus6_Common14", ]
+r_97  <- df_g63[df_g63$contrast_id == "GSE9750_SCC32_minus_Normal21", ]
 
 dfc2 <- data.frame(
   lbl = factor(
     c("GSE63514\nSCC \u2212 CIN3", "GSE63514\nCIN3 \u2212 Normal", "GSE63514\nSCC \u2212 Normal", "GSE9750\nSCC \u2212 Normal"),
     levels = rev(c("GSE63514\nSCC \u2212 CIN3", "GSE63514\nCIN3 \u2212 Normal", "GSE63514\nSCC \u2212 Normal", "GSE9750\nSCC \u2212 Normal"))
   ),
-  est = c(r_h2$estimate, r_c3n$estimate, r_sn$estimate, r_97$tau_unadj_raw),
-  lo  = c(r_h2$ci95_low, r_c3n$ci95_low, r_sn$ci95_low, r_97$tau_unadj_ci95_low),
-  hi  = c(r_h2$ci95_high, r_c3n$ci95_high, r_sn$ci95_high, r_97$tau_unadj_ci95_high),
+  est = c(r_h2$estimate, r_c3n$estimate, r_sn$estimate, r_97$estimate),
+  lo  = c(r_h2$ci95_low, r_c3n$ci95_low, r_sn$ci95_low, r_97$ci95_low),
+  hi  = c(r_h2$ci95_high, r_c3n$ci95_high, r_sn$ci95_high, r_97$ci95_high),
   role = c("Primary H2", "Secondary", "Secondary", "Secondary")
 )
 dfc2$txt <- sprintf("%.2f", dfc2$est)
@@ -544,7 +544,7 @@ p4c <- ggplot() +
 
 # Panel 4d: All 9 bins with their own 1,000-permutation 95% within-slide shuffle reference boxes!
 df_b9 <- df_bins[df_bins$spot_set_definition == "All_NonStromal_Spots_2940", , drop = FALSE]
-df_b9$bin_num <- match(df_b9$distance_bin, c("0_to_100_um", "100_to_200_um", "gt_200_um"))
+df_b9$bin_num <- match(df_b9$distance_bin, c("le_105_um", "gt105_to_205_um", "gt_205_um"))
 stg_disp4 <- c(HPV_Pos_Histologically_Normal = "HPV+ normal", HSIL_Precancer = "HSIL", Primary_SCC = "Primary SCC")
 df_b9$stg_f <- factor(stg_disp4[df_b9$histology_stage], levels = unname(stg_disp4))
 df_b9$xmin <- df_b9$bin_num - 0.30

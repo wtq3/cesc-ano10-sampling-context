@@ -212,16 +212,17 @@ d_ws_lcm  <- (mean(y_ws8) - mean(y_scc20)) / sp_ws_lcm
 se_d_ws   <- sqrt(1/8 + 1/20 + (d_ws_lcm^2) / 52)
 tc26      <- qt(0.975, df = 26)
 
-mod_df120 <- round(as.numeric(fit_lcm120_eb$df.total["ANO10"]), 1)
+mod_df120 <- round(as.numeric(fit_lcm120_eb$df.total[which(rownames(fit_lcm120_eb) == "ANO10")[1]]), 2)
 case97_53_early <- as.integer(is_scc97[which(is_scc97 | is_norm97)])
 e97_53_early    <- collapse_max_iqr(g97$mat[, which(is_scc97 | is_norm97), drop = FALSE], pm_off96)$expr
 f97_eb          <- eBayes(lmFit(e97_53_early, model.matrix(~ case97_53_early)), trend = FALSE, robust = FALSE)
 tt97_ano10      <- topTable(f97_eb, coef = "case97_53_early", number = Inf, sort.by = "none", confint = TRUE)["ANO10", ]
-mod_df97        <- round(as.numeric(f97_eb$df.total["ANO10"]), 1)
+mod_df97        <- round(as.numeric(f97_eb$df.total[which(rownames(f97_eb) == "ANO10")[1]]), 2)
+stopifnot(is.finite(mod_df120), is.finite(mod_df97))
 
 df_g63_contrasts <- rbind(
   data.frame(contrast_id = "H2_SCC_LCM_minus_CIN3_LCM",
-             model = sprintf("n=120 five-group design (residual df=115; limma moderated df=%.1f; specimen-independence assumption)", mod_df120),
+             model = sprintf("n=120 five-group design (residual df=115; limma moderated df=%.2f; specimen-independence assumption)", mod_df120),
              n_minuend = 20L, n_subtrahend = 40L, metric = "log2FC",
              estimate = round(tt_scc_cin3$est, 6), ci95_low = round(tt_scc_cin3$lo, 6), ci95_high = round(tt_scc_cin3$hi, 6),
              t_stat = round(tt_scc_cin3$t, 6), p_nominal = tt_scc_cin3$p, p_adjusted = p_holm_h12[["H2"]], adj_method = "Holm (m=2)"),
@@ -231,17 +232,17 @@ df_g63_contrasts <- rbind(
              t_stat = round(unname(s_h1["stage_int", "t value"]), 6), p_nominal = unname(s_h1["stage_int", "Pr(>|t|)"]),
              p_adjusted = p_holm_h12[["H1"]], adj_method = "Holm (m=2)"),
   data.frame(contrast_id = "CIN3_LCM_minus_Normal_LCM",
-             model = sprintf("n=120 five-group design (residual df=115; limma moderated df=%.1f; descriptive secondary)", mod_df120),
+             model = sprintf("n=120 five-group design (residual df=115; limma moderated df=%.2f; descriptive secondary)", mod_df120),
              n_minuend = 40L, n_subtrahend = 24L, metric = "log2FC",
              estimate = round(tt_cin3_nrm$est, 6), ci95_low = round(tt_cin3_nrm$lo, 6), ci95_high = round(tt_cin3_nrm$hi, 6),
              t_stat = round(tt_cin3_nrm$t, 6), p_nominal = tt_cin3_nrm$p, p_adjusted = NA_real_, adj_method = "Nominal (descriptive)"),
   data.frame(contrast_id = "SCC_LCM_minus_Normal_LCM",
-             model = sprintf("n=120 five-group design (residual df=115; limma moderated df=%.1f; descriptive secondary)", mod_df120),
+             model = sprintf("n=120 five-group design (residual df=115; limma moderated df=%.2f; descriptive secondary)", mod_df120),
              n_minuend = 20L, n_subtrahend = 24L, metric = "log2FC",
              estimate = round(tt_scc_nrm$est, 6), ci95_low = round(tt_scc_nrm$lo, 6), ci95_high = round(tt_scc_nrm$hi, 6),
              t_stat = round(tt_scc_nrm$t, 6), p_nominal = tt_scc_nrm$p, p_adjusted = NA_real_, adj_method = "Nominal (descriptive)"),
   data.frame(contrast_id = "PostHoc_SCC_minus_2CIN3_plus_Normal",
-             model = sprintf("n=120 five-group post-hoc linear contrast (SCC - CIN3) - (CIN3 - Normal) (residual df=115; limma moderated df=%.1f)", mod_df120),
+             model = sprintf("n=120 five-group post-hoc linear contrast (SCC - CIN3) - (CIN3 - Normal) (residual df=115; limma moderated df=%.2f)", mod_df120),
              n_minuend = 20L, n_subtrahend = 64L, metric = "delta_log2FC",
              estimate = round(tt_did_jump$est, 6), ci95_low = round(tt_did_jump$lo, 6), ci95_high = round(tt_did_jump$hi, 6),
              t_stat = round(tt_did_jump$t, 6), p_nominal = tt_did_jump$p, p_adjusted = NA_real_, adj_method = "Post-hoc nominal (outside m=2)"),
@@ -250,7 +251,7 @@ df_g63_contrasts <- rbind(
              estimate = round(d_ws_lcm, 6), ci95_low = round(d_ws_lcm - tc26 * se_d_ws, 6), ci95_high = round(d_ws_lcm + tc26 * se_d_ws, 6),
              t_stat = round(unname(w_ws_lcm$statistic), 6), p_nominal = w_ws_lcm$p.value, p_adjusted = NA_real_, adj_method = "Welch two-sample nominal"),
   data.frame(contrast_id = "GSE9750_SCC32_minus_Normal21",
-             model = sprintf("n=53 two-group design on cryostat-microdissected GSE9750 (GPL96 log2[1+intensity]; residual df=51; limma moderated df=%.1f)", mod_df97),
+             model = sprintf("n=53 two-group design on cryostat-microdissected GSE9750 (GPL96 log2[1+intensity]; residual df=51; limma moderated df=%.2f)", mod_df97),
              n_minuend = 32L, n_subtrahend = 21L, metric = "log2FC",
              estimate = round(as.numeric(tt97_ano10$logFC), 6), ci95_low = round(as.numeric(tt97_ano10$CI.L), 6), ci95_high = round(as.numeric(tt97_ano10$CI.R), 6),
              t_stat = round(as.numeric(tt97_ano10$t), 6), p_nominal = as.numeric(tt97_ano10$P.Value), p_adjusted = NA_real_, adj_method = "Second microdissected cohort nominal")

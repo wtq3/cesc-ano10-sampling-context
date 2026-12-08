@@ -29,7 +29,7 @@ BORDER_DATA = Border(left=THIN_SIDE, right=THIN_SIDE, top=THIN_SIDE, bottom=THIN
 
 CANONICAL_SHEETS = [
     ("Table_S1", "Methods, Note S1", "AUROC, Z, partial r, P, sample counts", "Selection/retention specimen accounting, 83-row classifier archive summary, 250-gene scTenifoldKnk summary, GSE208653 8-donor histology breakdown, 4 pathway partial correlations, and TCGA-CESC 251->212 / 244->211 sample accounting"),
-    ("Table_S2A_PureLCM_H1_H2", "Table 1, Fig. 2b–d", "log2 intensity, log2/grade, Cohen's d", "GSE63514 n=120 five-group pure-LCM contrasts (residual df=115; limma moderated df=116.0), post-hoc difference-in-differences, 8-array (>80% tumour) whole-section comparison, and GSE9750 n=53 contrast"),
+    ("Table_S2A_PureLCM_H1_H2", "Table 1, Fig. 2b–d", "log2 intensity, log2/grade, Cohen's d", "GSE63514 n=120 five-group pure-LCM contrasts (residual df=115; limma moderated df=115.98), post-hoc difference-in-differences, 8-array (>80% tumour) whole-section comparison, and GSE9750 n=53 contrast (residual df=51; limma moderated df=57.91)"),
     ("Table_S2B_ANO_Family_LCM", "Fig. 2e", "log2/grade, log2FC, BH q", "ANO1–ANO10 slopes and contrasts on GPL570 (10/10 measured) and GPL96 (4/10 measured: ANO1, ANO2, ANO3, ANO10; 6 Not measured: ANO4–ANO9) with nominal P and 10-gene BH q-values"),
     ("Table_S2C_Probe_Mapping", "Methods, Note S2", "Interquartile range (log2)", "Official NCBI GPL570 and GPL96 probe-to-HGNC mapping across analytical subsets, documenting probe 203507_at (CD68)"),
     ("Table_S2D_PerSpecimen_Bulk", "Fig. 2a,b,d", "log2 intensity", "All 128 GSE63514 specimens and 53 GSE9750 specimens with GSM accession, histological group, dissection/subset note, and ANO10 (218910_at) expression"),
