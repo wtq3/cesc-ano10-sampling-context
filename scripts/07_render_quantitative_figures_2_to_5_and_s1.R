@@ -250,7 +250,7 @@ df_slice_oi <- read.delim(file.path(src_dir, "simplex_order_invariant_8plus6_15s
 u63_20 <- df_ovb[df_ovb$cohort_subset == "GSE63514_PureLCM_20v24" & df_ovb$marker_panel == "Unified_8plus6_Common14", ]
 u63_28 <- df_ovb[df_ovb$cohort_subset == "GSE63514_AllSCC_28v24_Overlapping" & df_ovb$marker_panel == "Unified_8plus6_Common14", ]
 u97_53 <- df_ovb[df_ovb$cohort_subset == "GSE9750_Microdissected_32v21" & df_ovb$marker_panel == "Unified_8plus6_Common14", ]
-u_inh  <- df_ovb[df_ovb$cohort_subset == "GSE52903_WholeBiopsy_51v17_PublishedSummary", ]
+u_inh  <- df_ovb[grepl("^GSE52903_WholeBiopsy_51v17", df_ovb$cohort_subset), ]
 
 coh_lvls <- c(
   "GSE52903 whole biopsy\n(51 vs 17; summary)",
@@ -260,14 +260,14 @@ coh_lvls <- c(
 )
 dfa3 <- rbind(
   data.frame(cohort = coh_lvls[4], model = "Unadjusted",      d = u63_20$d_unadj, lo = u63_20$d_unadj_cond_ci95_low, hi = u63_20$d_unadj_cond_ci95_high, y_off = 0.14),
-  data.frame(cohort = coh_lvls[4], model = "8+6 marker-adj.", d = u63_20$d_adj,   lo = u63_20$d_adj_cond_ci95_low,   hi = u63_20$d_adj_cond_ci95_high,   y_off = -0.14),
+  data.frame(cohort = coh_lvls[4], model = "8+6 marker-adjusted", d = u63_20$d_adj,   lo = u63_20$d_adj_cond_ci95_low,   hi = u63_20$d_adj_cond_ci95_high,   y_off = -0.14),
   data.frame(cohort = coh_lvls[3], model = "Unadjusted",      d = u63_28$d_unadj, lo = u63_28$d_unadj_cond_ci95_low, hi = u63_28$d_unadj_cond_ci95_high, y_off = 0.14),
-  data.frame(cohort = coh_lvls[3], model = "8+6 marker-adj.", d = u63_28$d_adj,   lo = u63_28$d_adj_cond_ci95_low,   hi = u63_28$d_adj_cond_ci95_high,   y_off = -0.14),
+  data.frame(cohort = coh_lvls[3], model = "8+6 marker-adjusted", d = u63_28$d_adj,   lo = u63_28$d_adj_cond_ci95_low,   hi = u63_28$d_adj_cond_ci95_high,   y_off = -0.14),
   data.frame(cohort = coh_lvls[2], model = "Unadjusted",      d = u97_53$d_unadj, lo = u97_53$d_unadj_cond_ci95_low, hi = u97_53$d_unadj_cond_ci95_high, y_off = 0.14),
-  data.frame(cohort = coh_lvls[2], model = "8+6 marker-adj.", d = u97_53$d_adj,   lo = u97_53$d_adj_cond_ci95_low,   hi = u97_53$d_adj_cond_ci95_high,   y_off = -0.14),
-  # GSE52903 unadjusted d has no sample-level CI in published summary
+  data.frame(cohort = coh_lvls[2], model = "8+6 marker-adjusted", d = u97_53$d_adj,   lo = u97_53$d_adj_cond_ci95_low,   hi = u97_53$d_adj_cond_ci95_high,   y_off = -0.14),
+  # GSE52903 unadjusted d has no sample-level CI in pre-computed discovery-stage summary
   data.frame(cohort = coh_lvls[1], model = "Unadjusted",      d = u_inh$d_unadj,  lo = NA_real_,                     hi = NA_real_,                      y_off = 0.14),
-  data.frame(cohort = coh_lvls[1], model = "8+6 marker-adj.", d = u_inh$d_adj,    lo = u_inh$d_adj_cond_ci95_low,    hi = u_inh$d_adj_cond_ci95_high,    y_off = -0.14)
+  data.frame(cohort = coh_lvls[1], model = "8+6 marker-adjusted", d = u_inh$d_adj,    lo = u_inh$d_adj_cond_ci95_low,    hi = u_inh$d_adj_cond_ci95_high,    y_off = -0.14)
 )
 dfa3$cohort_f <- factor(dfa3$cohort, levels = coh_lvls)
 dfa3$y_pos <- as.numeric(dfa3$cohort_f) + dfa3$y_off
@@ -278,8 +278,8 @@ p3a <- ggplot(dfa3, aes(x = d, y = y_pos, colour = model, shape = model)) +
   geom_linerange(data = dfa3[!is.na(dfa3$lo), ], aes(xmin = lo, xmax = hi), linewidth = 0.65) +
   geom_point(size = 2.1) +
   scale_y_continuous(breaks = 1:4, labels = coh_lvls, limits = c(0.55, 4.45)) +
-  scale_colour_manual(values = c("Unadjusted" = "#4C6C9A", "8+6 marker-adj." = "#C45B72"), name = NULL) +
-  scale_shape_manual(values = c("Unadjusted" = 16, "8+6 marker-adj." = 17), name = NULL) +
+  scale_colour_manual(values = c("Unadjusted" = "#4C6C9A", "8+6 marker-adjusted" = "#C45B72"), name = NULL) +
+  scale_shape_manual(values = c("Unadjusted" = 16, "8+6 marker-adjusted" = 17), name = NULL) +
   labs(
     title = "Standardized SCC \u2212 control effects",
     subtitle = "3-cohort I\u00b2 = 96.4% (excl. overlapping 28v24)",
@@ -440,12 +440,15 @@ p4a <- ggplot(dfa4, aes(x = comp_f, y = val)) +
   scale_colour_manual(values = pal_4a, guide = "none") +
   labs(
     title = "Paired 12-donor SCC compartments",
-    subtitle = expression("Pooled stroma > epi (12/12, " * italic("P") * " = 2.95 \u00d7 " * 10^"\u22124" * ")"),
+    subtitle = expression("Stroma > epi: 12/12, " * italic("P") * " = 2.95 \u00d7 " * 10^"\u22124"),
     x = NULL,
     y = expression("Cell-mean " * italic("ANO10") * " ln(CP10K+1)")
   ) +
   theme_fig160() +
-  theme(axis.text.x = ggplot2::element_text(angle = 15, hjust = 1))
+  theme(
+    axis.text.x = ggplot2::element_text(size = 7.8, angle = 14, hjust = 1),
+    plot.subtitle = ggplot2::element_text(size = 9.35, colour = "#4A525A", face = "plain", hjust = 0, margin = ggplot2::margin(b = 2.5, unit = "pt"))
+  )
 
 df_lme$clean_lbl <- gsub("_", " ", df_lme$subcluster)
 df_lme$clean_f <- factor(df_lme$clean_lbl, levels = rev(df_lme$clean_lbl))
@@ -507,12 +510,12 @@ p4c <- ggplot() +
   annotate("segment", x = c(3700, 10700), xend = c(3700, 10700), y = c(0, 0), yend = c(12100, 12100),
            linetype = "dotted", colour = "#B0B7C0", linewidth = 0.28) +
   annotate("segment", x = -200, xend = 15500, y = 5900, yend = 5900, colour = "#D5DAE0", linewidth = 0.30) +
-  geom_text(data = hdr_4c, aes(x = x, y = y, label = lbl), size = 2.35, fontface = "bold", colour = "#2B2D30", lineheight = 0.92) +
-  annotate("text", x = -350, y = y_row_shift_um + 2600, label = "ANO10", hjust = 1.0, size = 2.35, fontface = "bold.italic", colour = "#2B2D30") +
-  annotate("text", x = -350, y = 2600, label = "Stroma\n(Q1\u2013Q5)", hjust = 1.0, size = 2.25, fontface = "bold", colour = "#4A525A", lineheight = 0.92) +
+  geom_text(data = hdr_4c, aes(x = x, y = y, label = lbl), size = 2.52, fontface = "bold", colour = "#2B2D30", lineheight = 0.92) +
+  annotate("text", x = -350, y = y_row_shift_um + 2600, label = "ANO10", hjust = 1.0, size = 2.55, fontface = "bold.italic", colour = "#2B2D30") +
+  annotate("text", x = -350, y = 2600, label = "Stroma\n(Q1\u2013Q5)", hjust = 1.0, size = 2.48, fontface = "bold", colour = "#4A525A", lineheight = 0.92) +
   # Explicit 1 mm (1,000 um) physical scale bar
   annotate("segment", x = 13600, xend = 14600, y = -450, yend = -450, colour = "#2B2D30", linewidth = 0.75) +
-  annotate("text", x = 14100, y = -750, label = "1 mm", size = 2.35, fontface = "bold", colour = "#2B2D30", vjust = 1.0) +
+  annotate("text", x = 14100, y = -750, label = "1 mm", size = 2.52, fontface = "bold", colour = "#2B2D30", vjust = 1.0) +
   scale_colour_manual(
     values = c("0 (undetected)" = "#E2E6EA", "(0, 0.30]" = "#B9D4DF", "(0.30, 0.60]" = "#6BA7B7", "(0.60, 0.90]" = "#4C6C9A", ">0.90" = "#C45B72"),
     labels = c("0", "(0,0.3]", "(0.3,0.6]", "(0.6,0.9]", ">0.9"),
@@ -527,7 +530,7 @@ p4c <- ggplot() +
     colour = guide_legend(order = 1L, nrow = 1L, override.aes = list(size = 2.1)),
     fill   = guide_legend(order = 2L, nrow = 1L, override.aes = list(size = 2.2, shape = 21, colour = "#2B2D30", stroke = 0.2))
   ) +
-  coord_fixed(ratio = 1.0, xlim = c(-2600, 15600), ylim = c(-1350, 13900), clip = "on") +
+  coord_fixed(ratio = 1.0, xlim = c(-4100, 15600), ylim = c(-1450, 14100), clip = "on") +
   scale_x_continuous(breaks = NULL) +
   scale_y_continuous(breaks = NULL) +
   labs(
@@ -552,10 +555,10 @@ p4d <- ggplot(df_b9, aes(x = bin_num, y = obs_resid_mean, colour = stg_f)) +
             inherit.aes = FALSE, fill = "#E1E6EB", colour = "#9AA5B1", linewidth = 0.24, alpha = 0.75) +
   geom_line(aes(group = stg_f), linewidth = 0.62) +
   geom_point(size = 1.95) +
-  geom_text(aes(y = -0.016, label = n_spots), size = 2.45, colour = "#4A525A", show.legend = FALSE) +
+  geom_text(aes(y = -0.016, label = n_spots), size = 2.60, colour = "#4A525A", show.legend = FALSE) +
   facet_wrap(~ stg_f, nrow = 1L) +
   scale_x_continuous(breaks = 1:3, labels = c("\u2264105", "105\u2013205", ">205"), limits = c(0.50, 3.50)) +
-  scale_y_continuous(limits = c(-0.032, 0.265)) +
+  scale_y_continuous(limits = c(-0.035, 0.265)) +
   scale_colour_manual(values = c("HPV+ normal" = "#4C6C9A", "HSIL" = "#3D6B6F", "Primary SCC" = "#C45B72"), guide = "none") +
   labs(
     title = "Border bins & 95% shuffle",
@@ -564,16 +567,16 @@ p4d <- ggplot(df_b9, aes(x = bin_num, y = obs_resid_mean, colour = stg_f)) +
     y = expression("Stromal-adj. " * italic("ANO10") * " ln(CP10K+1)")
   ) +
   theme_fig160() +
-  theme(axis.text.x = ggplot2::element_text(size = 7.4, angle = 25, hjust = 1))
+  theme(axis.text.x = ggplot2::element_text(size = 7.7, angle = 22, hjust = 1))
 
 fig4 <- patchwork::wrap_plots(
   patchwork::free(p4a, type = "label", side = "l"),
   patchwork::free(p4b, type = "label", side = "l"),
   patchwork::free(p4c, type = "label", side = "l"),
   patchwork::free(p4d, type = "label", side = "l"),
-  ncol = 2L, heights = c(1.0, 1.12)
+  ncol = 2L, heights = c(0.96, 1.08)
 ) + patchwork::plot_annotation(tag_levels = "a")
-save_fig_4fmt(fig4, "Fig4_Donor_scRNA_Compartment_and_Visium", width_mm = 160.0, height_mm = 166.0, dpi = 1200L)
+save_fig_4fmt(fig4, "Fig4_Donor_scRNA_Compartment_and_Visium", width_mm = 160.0, height_mm = 152.0, dpi = 1200L)
 
 # =============================================================================
 # 4. FIG S1: Full 129,427 Barcode Flow, Exact 3 Scales, LOO vs Boot CI, & 6-pt c0

@@ -212,32 +212,48 @@ d_ws_lcm  <- (mean(y_ws8) - mean(y_scc20)) / sp_ws_lcm
 se_d_ws   <- sqrt(1/8 + 1/20 + (d_ws_lcm^2) / 52)
 tc26      <- qt(0.975, df = 26)
 
+mod_df120 <- round(as.numeric(fit_lcm120_eb$df.total["ANO10"]), 1)
+case97_53_early <- as.integer(is_scc97[which(is_scc97 | is_norm97)])
+e97_53_early    <- collapse_max_iqr(g97$mat[, which(is_scc97 | is_norm97), drop = FALSE], pm_off96)$expr
+f97_eb          <- eBayes(lmFit(e97_53_early, model.matrix(~ case97_53_early)), trend = FALSE, robust = FALSE)
+tt97_ano10      <- topTable(f97_eb, coef = "case97_53_early", number = Inf, sort.by = "none", confint = TRUE)["ANO10", ]
+mod_df97        <- round(as.numeric(f97_eb$df.total["ANO10"]), 1)
+
 df_g63_contrasts <- rbind(
-  data.frame(contrast_id = "H2_SCC_LCM_minus_CIN3_LCM", model = "5-group limma moderated t (df_total=120; specimen-independence assumption)",
+  data.frame(contrast_id = "H2_SCC_LCM_minus_CIN3_LCM",
+             model = sprintf("n=120 five-group design (residual df=115; limma moderated df=%.1f; specimen-independence assumption)", mod_df120),
              n_minuend = 20L, n_subtrahend = 40L, metric = "log2FC",
              estimate = round(tt_scc_cin3$est, 6), ci95_low = round(tt_scc_cin3$lo, 6), ci95_high = round(tt_scc_cin3$hi, 6),
              t_stat = round(tt_scc_cin3$t, 6), p_nominal = tt_scc_cin3$p, p_adjusted = p_holm_h12[["H2"]], adj_method = "Holm (m=2)"),
-  data.frame(contrast_id = "H1_CIN1_to_CIN3_ordinal_slope", model = "Ordinal OLS across 76 LCM CIN specimens (14 CIN1, 22 CIN2, 40 CIN3; specimen-independence assumption)",
+  data.frame(contrast_id = "H1_CIN1_to_CIN3_ordinal_slope", model = "Ordinal OLS across 76 LCM CIN specimens (14 CIN1, 22 CIN2, 40 CIN3; residual df=74; specimen-independence assumption)",
              n_minuend = 76L, n_subtrahend = NA_integer_, metric = "log2_per_grade",
              estimate = round(unname(s_h1["stage_int", "Estimate"]), 6), ci95_low = round(ci_h1[1], 6), ci95_high = round(ci_h1[2], 6),
              t_stat = round(unname(s_h1["stage_int", "t value"]), 6), p_nominal = unname(s_h1["stage_int", "Pr(>|t|)"]),
              p_adjusted = p_holm_h12[["H1"]], adj_method = "Holm (m=2)"),
-  data.frame(contrast_id = "CIN3_LCM_minus_Normal_LCM", model = "5-group limma moderated t (descriptive secondary)",
+  data.frame(contrast_id = "CIN3_LCM_minus_Normal_LCM",
+             model = sprintf("n=120 five-group design (residual df=115; limma moderated df=%.1f; descriptive secondary)", mod_df120),
              n_minuend = 40L, n_subtrahend = 24L, metric = "log2FC",
              estimate = round(tt_cin3_nrm$est, 6), ci95_low = round(tt_cin3_nrm$lo, 6), ci95_high = round(tt_cin3_nrm$hi, 6),
              t_stat = round(tt_cin3_nrm$t, 6), p_nominal = tt_cin3_nrm$p, p_adjusted = NA_real_, adj_method = "Nominal (descriptive)"),
-  data.frame(contrast_id = "SCC_LCM_minus_Normal_LCM", model = "5-group limma moderated t (descriptive secondary)",
+  data.frame(contrast_id = "SCC_LCM_minus_Normal_LCM",
+             model = sprintf("n=120 five-group design (residual df=115; limma moderated df=%.1f; descriptive secondary)", mod_df120),
              n_minuend = 20L, n_subtrahend = 24L, metric = "log2FC",
              estimate = round(tt_scc_nrm$est, 6), ci95_low = round(tt_scc_nrm$lo, 6), ci95_high = round(tt_scc_nrm$hi, 6),
              t_stat = round(tt_scc_nrm$t, 6), p_nominal = tt_scc_nrm$p, p_adjusted = NA_real_, adj_method = "Nominal (descriptive)"),
-  data.frame(contrast_id = "PostHoc_SCC_minus_2CIN3_plus_Normal", model = "5-group limma post-hoc linear contrast (SCC - CIN3) - (CIN3 - Normal)",
+  data.frame(contrast_id = "PostHoc_SCC_minus_2CIN3_plus_Normal",
+             model = sprintf("n=120 five-group post-hoc linear contrast (SCC - CIN3) - (CIN3 - Normal) (residual df=115; limma moderated df=%.1f)", mod_df120),
              n_minuend = 20L, n_subtrahend = 64L, metric = "delta_log2FC",
              estimate = round(tt_did_jump$est, 6), ci95_low = round(tt_did_jump$lo, 6), ci95_high = round(tt_did_jump$hi, 6),
              t_stat = round(tt_did_jump$t, 6), p_nominal = tt_did_jump$p, p_adjusted = NA_real_, adj_method = "Post-hoc nominal (outside m=2)"),
   data.frame(contrast_id = "WholeSection8_minus_PureLCM20_SCC", model = "Pooled-SD Cohen's d & Welch two-sample t (WholeSection pre-selected >80% tumor cellularity)",
              n_minuend = 8L, n_subtrahend = 20L, metric = "Cohen_d_with_Welch_P",
              estimate = round(d_ws_lcm, 6), ci95_low = round(d_ws_lcm - tc26 * se_d_ws, 6), ci95_high = round(d_ws_lcm + tc26 * se_d_ws, 6),
-             t_stat = round(unname(w_ws_lcm$statistic), 6), p_nominal = w_ws_lcm$p.value, p_adjusted = NA_real_, adj_method = "Welch two-sample nominal")
+             t_stat = round(unname(w_ws_lcm$statistic), 6), p_nominal = w_ws_lcm$p.value, p_adjusted = NA_real_, adj_method = "Welch two-sample nominal"),
+  data.frame(contrast_id = "GSE9750_SCC32_minus_Normal21",
+             model = sprintf("n=53 two-group design on cryostat-microdissected GSE9750 (GPL96 log2[1+intensity]; residual df=51; limma moderated df=%.1f)", mod_df97),
+             n_minuend = 32L, n_subtrahend = 21L, metric = "log2FC",
+             estimate = round(as.numeric(tt97_ano10$logFC), 6), ci95_low = round(as.numeric(tt97_ano10$CI.L), 6), ci95_high = round(as.numeric(tt97_ano10$CI.R), 6),
+             t_stat = round(as.numeric(tt97_ano10$t), 6), p_nominal = as.numeric(tt97_ano10$P.Value), p_adjusted = NA_real_, adj_method = "Second microdissected cohort nominal")
 )
 write.table(df_g63_contrasts, file.path(src_dir, "gse63514_limma_and_posthoc_contrasts.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
 
@@ -388,7 +404,7 @@ ovb_rows <- rbind(
   compute_ovb_with_boot("GSE9750_ExplicitCharNormal_32v10_Sensitivity", "Official_8plus7_CD68_203507_at", e97_42_off, as.integer(is_scc97[idx_97_42]), stromal_8, immune_7)
 )
 
-# Published GSE52903 whole-biopsy aggregate summary estimates (51 primary SCC vs 17 stroma-trimmed controls)
+# Pre-computed discovery-stage GSE52903 whole-biopsy summary estimates (51 primary SCC vs 17 stroma-trimmed controls; SE back-calculated at df = 64)
 d_inh_u <- -1.22
 d_inh_a <- -0.53
 lo_inh_a <- -1.13
@@ -396,8 +412,8 @@ hi_inh_a <- 0.07
 se_inh_a <- (hi_inh_a - lo_inh_a) / (2.0 * qt(0.975, df = 51 + 17 - 4))
 
 inh_row <- data.frame(
-  cohort_subset = "GSE52903_WholeBiopsy_51v17_PublishedSummary",
-  marker_panel = "Published_Aggregate_Summary_Only",
+  cohort_subset = "GSE52903_WholeBiopsy_51v17_PrecomputedSummary",
+  marker_panel = "Precomputed_Discovery_Stage_Summary_NoSampleRefit_SE0p3003_from_df64_RoundedCI",
   n_stromal_markers = NA_integer_,
   n_leukocyte_markers = NA_integer_,
   n_case = 51L,

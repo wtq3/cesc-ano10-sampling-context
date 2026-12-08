@@ -238,7 +238,7 @@ def render_fig6_and_figs2() -> None:
     for sp in ax6b.spines.values():
         sp.set_visible(False)
     ax6b.set_title("Dual Ca$^{2+}$ site (PDB 5OC9 Chain A)", loc="left", pad=5.0)
-    ax6b.set_xlabel("9 direct O\u2013Ca contacts: 2.21\u20133.03 \u00c5", fontsize=8.0, labelpad=3.5)
+    ax6b.set_xlabel("10 direct O\u2013Ca contacts: 2.21\u20133.03 \u00c5", fontsize=8.0, labelpad=3.5)
     ax6b.text(-0.15, 1.09, "b", transform=ax6b.transAxes, fontsize=10.5, fontweight="bold", va="top", ha="left")
 
     # 6c: ANO1-ANO10 MSA (explicitly noting acidic D/E conservation, 8E/2D at D497)
@@ -351,7 +351,7 @@ def render_fig6_and_figs2() -> None:
     axs2a.legend(frameon=False, loc="upper left", fontsize=7.5, handlelength=0.9, borderpad=0.1, labelspacing=0.2)
     axs2a.text(-0.26, 1.15, "a", transform=axs2a.transAxes, fontsize=10.5, fontweight="bold", va="top", ha="left")
 
-    # S2b: All 14 oxygen-to-Ca2+ pairs distinguishing 9 direct contacts (<=3.2 A, filled) vs 5 distant pairs (hollow)
+    # S2b: All 14 oxygen-to-Ca2+ pairs distinguishing 10 direct contacts (<=3.2 A, filled) vs 4 distant pairs (hollow)
     res_order = [444, 445, 448, 497, 500, 529, 533]
     res_lbls = ["N444", "Q445", "E448", "D497", "E500", "E529", "D533"]
     yi = np.arange(len(res_order), dtype=float)

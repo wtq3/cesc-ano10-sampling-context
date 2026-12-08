@@ -63,7 +63,7 @@ python scripts/09_build_online_resource_2_workbook.py
 
 ## 4. Public Data Accessions
 
-- **NCBI GEO**: `GSE63514`, `GSE9750`, `GSE279998`, `GSE208654`, `GSE208653` (with `GSE52903` referenced via published aggregate summary statistics in `output/tables/Table_S3A_MultiCohort_OVB.tsv`).
+- **NCBI GEO**: `GSE63514`, `GSE9750`, `GSE279998`, `GSE208654`, `GSE208653` (with `GSE52903` referenced via pre-computed discovery-stage summary estimates archived without sample-level refitting in `output/tables/Table_S3A_MultiCohort_OVB.tsv`; signed retention defined as `(adjusted d / unadjusted d) * 100%`, and `GSE52903` adjusted-`d` `SE = 0.3003` back-calculated from its rounded 95% CI `[-1.13, +0.07]` at `df = 64`).
 - **NCI GDC / cBioPortal PanCancer Atlas**: `TCGA-CESC` (`n = 244` complete-case primary cervical squamous cell carcinomas).
 - **Published Proteogenomic Supplement**: Hyeon et al. (2025) *Mol Cancer* 24:77 (`https://doi.org/10.1186/s12943-025-02256-3`, Supplementary Table S3B-Prot, row 1683).
 - **Molecular & Structural Databases**: Ensembl `GRCh38.p14` (`ENSG00000160746`), GTEx `v10`, Human Protein Atlas `v24.0` (`HPA051569`), gnomAD `v4.1.0`, NCBI ClinVar, RCSB PDB `5OC9` and `6R65`, AlphaFold `AF-Q9NW15-F1-v6`.
