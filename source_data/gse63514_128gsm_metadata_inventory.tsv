@@ -1,0 +1,129 @@
+gsm_id	sample_title	pathology_stratum	tissue_characteristic	dissection_header	geo_data_processing	supplementary_cel_filename	in_discovery_52_28SCC_24Normal	in_H1_76_CIN1_to_CIN3	in_H2_contrast_20SCC_vs_40CIN3	in_LCM120_five_group_limma	patient_id_in_public_matrix	batch_id_of_4_in_public_matrix	ano10_218910_at_gcrma_log2
+GSM1551311	Normal-01	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551311_Normal-01_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.974055
+GSM1551312	Normal-02	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551312_Normal-02_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.187273
+GSM1551313	Normal-03	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551313_Normal-03_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.704953
+GSM1551314	Normal-04	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551314_Normal-04_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.3013
+GSM1551315	Normal-05	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551315_Normal-05_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.931281
+GSM1551316	Normal-06	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551316_Normal-06_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.330894
+GSM1551317	Normal-07	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551317_Normal-07_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.001124
+GSM1551318	Normal-08	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551318_Normal-08_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.526978
+GSM1551319	Normal-09	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551319_Normal-09_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.548367
+GSM1551320	Normal-10	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551320_Normal-10_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	10.081642
+GSM1551321	Normal-11	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551321_Normal-11_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	10.601617
+GSM1551322	Normal-12	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551322_Normal-12_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.576469
+GSM1551323	Normal-13	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551323_Normal-13_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.540824
+GSM1551324	Normal-14	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551324_Normal-14_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.919471
+GSM1551325	Normal-15	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551325_Normal-15_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	10.342224
+GSM1551326	Normal-16	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551326_Normal-16_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.924961
+GSM1551327	Normal-17	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551327_Normal-17_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.744205
+GSM1551328	Normal-18	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551328_Normal-18_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.382556
+GSM1551329	Normal-19	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551329_Normal-19_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.068786
+GSM1551330	Normal-20	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551330_Normal-20_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.078297
+GSM1551331	Normal-21	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551331_Normal-21_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.741356
+GSM1551332	Normal-22	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551332_Normal-22_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.473084
+GSM1551333	Normal-23	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551333_Normal-23_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.783224
+GSM1551334	Normal-24	Normal_LCM	normal cervical epithelium	laser-captured	GC-RMA	GSM1551334_Normal-24_U133_Plus2.CEL.gz	1	0	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.243734
+GSM1551335	CIN1-01	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551335_CIN1-01_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.567637
+GSM1551336	CIN1-02	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551336_CIN1-02_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	7.819073
+GSM1551337	CIN1-03	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551337_CIN1-03_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.830478
+GSM1551338	CIN1-04	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551338_CIN1-04_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.920474
+GSM1551339	CIN1-05	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551339_CIN1-05_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	7.723271
+GSM1551340	CIN1-06	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551340_CIN1-06_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	10.027388
+GSM1551341	CIN1-07	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551341_CIN1-07_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.037718
+GSM1551342	CIN1-08	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551342_CIN1-08_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.044215
+GSM1551343	CIN1-09	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551343_CIN1-09_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.907467
+GSM1551344	CIN1-10	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551344_CIN1-10_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	10.287511
+GSM1551345	CIN1-11	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551345_CIN1-11_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.646992
+GSM1551346	CIN1-12	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551346_CIN1-12_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.011035
+GSM1551347	CIN1-13	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551347_CIN1-13_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.445756
+GSM1551348	CIN1-14	CIN1_LCM	cervical intraepithelial neoplasm, low grade lesion	laser-captured	GC-RMA	GSM1551348_CIN1-14_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.531357
+GSM1551349	CIN2-01	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551349_CIN2-01_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.805991
+GSM1551350	CIN2-02	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551350_CIN2-02_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.09279
+GSM1551351	CIN2-03	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551351_CIN2-03_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	7.096243
+GSM1551352	CIN2-04	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551352_CIN2-04_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.288752
+GSM1551353	CIN2-05	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551353_CIN2-05_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.280597
+GSM1551354	CIN2-06	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551354_CIN2-06_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.959476
+GSM1551355	CIN2-07	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551355_CIN2-07_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	11.539261
+GSM1551356	CIN2-08	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551356_CIN2-08_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.981164
+GSM1551357	CIN2-09	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551357_CIN2-09_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.003947
+GSM1551358	CIN2-10	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551358_CIN2-10_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.283072
+GSM1551359	CIN2-11	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551359_CIN2-11_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.419607
+GSM1551360	CIN2-12	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551360_CIN2-12_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.886907
+GSM1551361	CIN2-13	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551361_CIN2-13_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.325213
+GSM1551362	CIN2-14	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551362_CIN2-14_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.225143
+GSM1551363	CIN2-15	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551363_CIN2-15_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.55591
+GSM1551364	CIN2-16	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551364_CIN2-16_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.468762
+GSM1551365	CIN2-17	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551365_CIN2-17_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.774888
+GSM1551366	CIN2-18	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551366_CIN2-18_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.93452
+GSM1551367	CIN2-19	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551367_CIN2-19_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	8.686904
+GSM1551368	CIN2-20	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551368_CIN2-20_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.963487
+GSM1551369	CIN2-21	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551369_CIN2-21_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.724384
+GSM1551370	CIN2-22	CIN2_LCM	cervical intraepithelial neoplasm, moderate grade lesion	laser-captured	GC-RMA	GSM1551370_CIN2-22_U133_Plus2.CEL.gz	0	1	0	1	NOT_DEPOSITED	NOT_DEPOSITED	9.083852
+GSM1551371	CIN3-01	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551371_CIN3-01_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.125831
+GSM1551372	CIN3-02	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551372_CIN3-02_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.209012
+GSM1551373	CIN3-03	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551373_CIN3-03_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.28828
+GSM1551374	CIN3-04	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551374_CIN3-04_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.867445
+GSM1551375	CIN3-05	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551375_CIN3-05_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.58831
+GSM1551376	CIN3-06	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551376_CIN3-06_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.830509
+GSM1551377	CIN3-07	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551377_CIN3-07_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.166431
+GSM1551378	CIN3-08	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551378_CIN3-08_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.041491
+GSM1551379	CIN3-09	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551379_CIN3-09_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.025947
+GSM1551380	CIN3-10	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551380_CIN3-10_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.884214
+GSM1551381	CIN3-11	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551381_CIN3-11_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.475388
+GSM1551382	CIN3-12	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551382_CIN3-12_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.326107
+GSM1551383	CIN3-13	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551383_CIN3-13_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.43643
+GSM1551384	CIN3-14	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551384_CIN3-14_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.524989
+GSM1551385	CIN3-15	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551385_CIN3-15_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.053561
+GSM1551386	CIN3-16	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551386_CIN3-16_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.194706
+GSM1551387	CIN3-17	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551387_CIN3-17_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.828183
+GSM1551388	CIN3-18	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551388_CIN3-18_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.261696
+GSM1551389	CIN3-19	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551389_CIN3-19_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.512614
+GSM1551390	CIN3-20	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551390_CIN3-20_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.804444
+GSM1551391	CIN3-21	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551391_CIN3-21_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.325089
+GSM1551392	CIN3-22	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551392_CIN3-22_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.012322
+GSM1551393	CIN3-23	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551393_CIN3-23_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.453635
+GSM1551394	CIN3-24	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551394_CIN3-24_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.056938
+GSM1551395	CIN3-25	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551395_CIN3-25_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	6.080214
+GSM1551396	CIN3-26	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551396_CIN3-26_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.934461
+GSM1551397	CIN3-27	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551397_CIN3-27_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.419999
+GSM1551398	CIN3-28	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551398_CIN3-28_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.27999
+GSM1551399	CIN3-29	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551399_CIN3-29_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.477154
+GSM1551400	CIN3-30	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551400_CIN3-30_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	10.381233
+GSM1551401	CIN3-31	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551401_CIN3-31_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.846267
+GSM1551402	CIN3-32	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551402_CIN3-32_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.376891
+GSM1551403	CIN3-33	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551403_CIN3-33_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.511422
+GSM1551404	CIN3-34	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551404_CIN3-34_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.329764
+GSM1551405	CIN3-35	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551405_CIN3-35_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.961139
+GSM1551406	CIN3-36	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551406_CIN3-36_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	10.012611
+GSM1551407	CIN3-37	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551407_CIN3-37_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.149532
+GSM1551408	CIN3-38	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551408_CIN3-38_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	9.599864
+GSM1551409	CIN3-39	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551409_CIN3-39_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	10.174964
+GSM1551410	CIN3-40	CIN3_LCM	cervical intraepithelial neoplasm, high grade lesion	laser-captured	GC-RMA	GSM1551410_CIN3-40_U133_Plus2.CEL.gz	0	1	1	1	NOT_DEPOSITED	NOT_DEPOSITED	6.618693
+GSM1551411	Cancer-01	SCC_WholeSection	cervical squamous epithelial cancer	whole section	GC-RMA	GSM1551411_Cancer-01_U133_Plus2.CEL.gz	1	0	0	0	NOT_DEPOSITED	NOT_DEPOSITED	5.310456
+GSM1551412	Cancer-02	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551412_Cancer-02_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	6.86456
+GSM1551413	Cancer-03	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551413_Cancer-03_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.529603
+GSM1551414	Cancer-04	SCC_WholeSection	cervical squamous epithelial cancer	whole section	GC-RMA	GSM1551414_Cancer-04_U133_Plus2.CEL.gz	1	0	0	0	NOT_DEPOSITED	NOT_DEPOSITED	6.129941
+GSM1551415	Cancer-05	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551415_Cancer-05_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	6.824193
+GSM1551416	Cancer-06	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551416_Cancer-06_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	5.683832
+GSM1551417	Cancer-07	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551417_Cancer-07_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	6.673714
+GSM1551418	Cancer-08	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551418_Cancer-08_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	6.74935
+GSM1551419	Cancer-09	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551419_Cancer-09_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.023061
+GSM1551420	Cancer-10	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551420_Cancer-10_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.023497
+GSM1551421	Cancer-11	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551421_Cancer-11_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.736371
+GSM1551422	Cancer-12	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551422_Cancer-12_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	6.445894
+GSM1551423	Cancer-13	SCC_WholeSection	cervical squamous epithelial cancer	whole section	GC-RMA	GSM1551423_Cancer-13_U133_Plus2.CEL.gz	1	0	0	0	NOT_DEPOSITED	NOT_DEPOSITED	7.740027
+GSM1551424	Cancer-14	SCC_WholeSection	cervical squamous epithelial cancer	whole section	GC-RMA	GSM1551424_Cancer-14_U133_Plus2.CEL.gz	1	0	0	0	NOT_DEPOSITED	NOT_DEPOSITED	7.577998
+GSM1551425	Cancer-15	SCC_WholeSection	cervical squamous epithelial cancer	whole section	GC-RMA	GSM1551425_Cancer-15_U133_Plus2.CEL.gz	1	0	0	0	NOT_DEPOSITED	NOT_DEPOSITED	6.943818
+GSM1551426	Cancer-16	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551426_Cancer-16_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.62243
+GSM1551427	Cancer-17	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551427_Cancer-17_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	8.318211
+GSM1551428	Cancer-18	SCC_WholeSection	cervical squamous epithelial cancer	whole section	GC-RMA	GSM1551428_Cancer-18_U133_Plus2.CEL.gz	1	0	0	0	NOT_DEPOSITED	NOT_DEPOSITED	8.703802
+GSM1551429	Cancer-19	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551429_Cancer-19_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.359793
+GSM1551430	Cancer-20	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551430_Cancer-20_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.222341
+GSM1551431	Cancer-21	SCC_WholeSection	cervical squamous epithelial cancer	whole section	GC-RMA	GSM1551431_Cancer-21_U133_Plus2.CEL.gz	1	0	0	0	NOT_DEPOSITED	NOT_DEPOSITED	7.612138
+GSM1551432	Cancer-22	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551432_Cancer-22_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.774257
+GSM1551433	Cancer-23	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551433_Cancer-23_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.464414
+GSM1551434	Cancer-24	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551434_Cancer-24_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.015606
+GSM1551435	Cancer-25	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551435_Cancer-25_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	7.502266
+GSM1551436	Cancer-26	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551436_Cancer-26_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	6.797918
+GSM1551437	Cancer-27	SCC_LCM	cervical squamous epithelial cancer	laser captured	GC-RMA	GSM1551437_Cancer-27_U133_Plus2.CEL.gz	1	0	1	1	NOT_DEPOSITED	NOT_DEPOSITED	6.716082
+GSM1551438	Cancer-28	SCC_WholeSection	cervical squamous epithelial cancer	whole section	GC-RMA	GSM1551438_Cancer-28_U133_Plus2.CEL.gz	1	0	0	0	NOT_DEPOSITED	NOT_DEPOSITED	7.993193

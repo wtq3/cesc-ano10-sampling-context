@@ -1,0 +1,31 @@
+slide_id	histology_stage	panel_row	tier_index	tier_label	n_spots
+GSM6360689_N	HPV_Pos_Histologically_Normal	Top_ANO10_ln_CP10K_1p	0	0 (undetected)	886
+GSM6360689_N	HPV_Pos_Histologically_Normal	Top_ANO10_ln_CP10K_1p	1	(0, 0.30]	1
+GSM6360689_N	HPV_Pos_Histologically_Normal	Top_ANO10_ln_CP10K_1p	2	(0.30, 0.60]	67
+GSM6360689_N	HPV_Pos_Histologically_Normal	Top_ANO10_ln_CP10K_1p	3	(0.60, 0.90]	61
+GSM6360689_N	HPV_Pos_Histologically_Normal	Top_ANO10_ln_CP10K_1p	4	>0.90	39
+GSM6360689_N	HPV_Pos_Histologically_Normal	Bottom_Stromal_Relative_Weight_Quintile	0	Q1 (<=P20)	211
+GSM6360689_N	HPV_Pos_Histologically_Normal	Bottom_Stromal_Relative_Weight_Quintile	1	Q2 (P20-P40)	211
+GSM6360689_N	HPV_Pos_Histologically_Normal	Bottom_Stromal_Relative_Weight_Quintile	2	Q3 (P40-P60)	210
+GSM6360689_N	HPV_Pos_Histologically_Normal	Bottom_Stromal_Relative_Weight_Quintile	3	Q4 (P60-P80)	211
+GSM6360689_N	HPV_Pos_Histologically_Normal	Bottom_Stromal_Relative_Weight_Quintile	4	Q5 (>P80)	211
+GSM6360690_HSIL	HSIL_Precancer	Top_ANO10_ln_CP10K_1p	0	0 (undetected)	498
+GSM6360690_HSIL	HSIL_Precancer	Top_ANO10_ln_CP10K_1p	1	(0, 0.30]	11
+GSM6360690_HSIL	HSIL_Precancer	Top_ANO10_ln_CP10K_1p	2	(0.30, 0.60]	36
+GSM6360690_HSIL	HSIL_Precancer	Top_ANO10_ln_CP10K_1p	3	(0.60, 0.90]	23
+GSM6360690_HSIL	HSIL_Precancer	Top_ANO10_ln_CP10K_1p	4	>0.90	10
+GSM6360690_HSIL	HSIL_Precancer	Bottom_Stromal_Relative_Weight_Quintile	0	Q1 (<=P20)	116
+GSM6360690_HSIL	HSIL_Precancer	Bottom_Stromal_Relative_Weight_Quintile	1	Q2 (P20-P40)	115
+GSM6360690_HSIL	HSIL_Precancer	Bottom_Stromal_Relative_Weight_Quintile	2	Q3 (P40-P60)	116
+GSM6360690_HSIL	HSIL_Precancer	Bottom_Stromal_Relative_Weight_Quintile	3	Q4 (P60-P80)	115
+GSM6360690_HSIL	HSIL_Precancer	Bottom_Stromal_Relative_Weight_Quintile	4	Q5 (>P80)	116
+GSM6360691_SCC	Primary_SCC	Top_ANO10_ln_CP10K_1p	0	0 (undetected)	1320
+GSM6360691_SCC	Primary_SCC	Top_ANO10_ln_CP10K_1p	1	(0, 0.30]	56
+GSM6360691_SCC	Primary_SCC	Top_ANO10_ln_CP10K_1p	2	(0.30, 0.60]	203
+GSM6360691_SCC	Primary_SCC	Top_ANO10_ln_CP10K_1p	3	(0.60, 0.90]	110
+GSM6360691_SCC	Primary_SCC	Top_ANO10_ln_CP10K_1p	4	>0.90	68
+GSM6360691_SCC	Primary_SCC	Bottom_Stromal_Relative_Weight_Quintile	0	Q1 (<=P20)	352
+GSM6360691_SCC	Primary_SCC	Bottom_Stromal_Relative_Weight_Quintile	1	Q2 (P20-P40)	351
+GSM6360691_SCC	Primary_SCC	Bottom_Stromal_Relative_Weight_Quintile	2	Q3 (P40-P60)	351
+GSM6360691_SCC	Primary_SCC	Bottom_Stromal_Relative_Weight_Quintile	3	Q4 (P60-P80)	351
+GSM6360691_SCC	Primary_SCC	Bottom_Stromal_Relative_Weight_Quintile	4	Q5 (>P80)	352

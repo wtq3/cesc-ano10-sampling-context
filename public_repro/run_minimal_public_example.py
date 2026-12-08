@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Clean-Room Minimal Reproducible Public Example (cesc-ano10-reforged-v54):
+Clean-Room Minimal Reproducible Public Example (cesc-ano10-sampling-context):
 Computes pre-registered pure-LCM GSE63514 H1 ordinal progression slope (n = 76),
 H2 invasive transition contrast (20 SCC minus 40 CIN3), and pure-LCM SCC vs Normal
 standardized Cohen's d directly from exported public GSE63514 specimen intensities.

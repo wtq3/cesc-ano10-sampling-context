@@ -1,6 +1,6 @@
-# Sampling-Context Resolution of *ANO10* Downregulation in Cervical Squamous Cell Carcinoma
+# Tissue Sampling and the Cellular Context of *ANO10* Expression in Cervical Squamous Cell Carcinoma
 
-Companion analysis code, stage-0 pre-specified configuration manifests, derived summary tables, frozen PyMOL ray-traced structural panels, and minimal reproducible public example for:
+Companion reproducible analysis scripts, row-level source data tables, frozen PyMOL 3D crystal renders, and minimal public verification example for:
 
 > **Tissue sampling and the cellular context of *ANO10* expression in cervical squamous cell carcinoma**
 >
@@ -8,11 +8,12 @@ Companion analysis code, stage-0 pre-specified configuration manifests, derived 
 >
 > Department of Gynecology, Wenzhou TCM Hospital of Zhejiang Chinese Medical University, Wenzhou, Zhejiang, China.
 
+Target Journal: *Functional & Integrative Genomics* (Collection: *Integrative Multi-omics and Spatial Genomics for Human Disease*)  
 Repository URL: <https://github.com/wtq3/cesc-ano10-sampling-context>
 
 ---
 
-## Quick Start: Minimal Reproducible Public Example (< 5 s, Standard Library Python 3.11+)
+## 1. Quick Start: Minimal Reproducible Public Example (< 5 s, Standard Library Python 3.11+)
 
 From the repository root, run:
 
@@ -20,41 +21,49 @@ From the repository root, run:
 python -B public_repro/run_minimal_public_example.py
 ```
 
-This script reads the exported GSE63514 specimen-level *ANO10* (`218910_at`) table (`work/M1_M2_lcm/gse63514_per_specimen_ano10.tsv`) and reproduces from first principles:
-- **H1** pre-invasive ordinal progression slope across 76 laser-capture microdissected (LCM) cervical intraepithelial neoplasia specimens (`14 CIN1`, `22 CIN2`, `40 CIN3`): `beta = -0.17944926` (`t = -1.32177585`);
-- **H2** invasive transition contrast (`20` pure-LCM SCC minus `40` pure-LCM CIN3): `log2FC = -1.44382468`;
+This script reads the exported GSE63514 specimen-level *ANO10* (`218910_at`) GC-RMA table (`work/M1_M2_lcm/gse63514_per_specimen_ano10.tsv`) and reproduces from first principles:
+- Pre-invasive linear slope across 76 laser-capture microdissected (LCM) cervical intraepithelial neoplasia specimens (`14 CIN1`, `22 CIN2`, `40 CIN3`): `beta = -0.17944926` (`t = -1.32177585`);
+- Invasive vs pre-invasive LCM contrast (`20` pure-LCM SCC minus `40` pure-LCM CIN3): `log2FC = -1.44382468`;
 - Pure-LCM SCC (`n = 20`) vs normal epithelium (`n = 24`) pooled-SD standardized difference: `Cohen's d = -3.49663054`;
-- Dissection-mode sensitivity (`8` whole-section SCC minus `20` pure-LCM SCC within GSE63514): `Cohen's d = +0.04212345`.
-
-Output is written to `public_repro/minimal_example_output.json` (deterministic SHA-256 `8b42c6c42c2c0ab35b29a128de0013fad610c835d6ea43b826f81bddfd4fe04d`). All pre-specified analysis manifests (`stage0/*.json`), derived intermediate tables and frozen PyMOL renders (`work/**`), and reader summary tables (`output/tables/*.tsv`) are bundled directly in this repository so downstream figure and table builders (`07a`–`07d`, `08b`, `08c`, `09`) run out of the box without raw cohorts or external helper directories.
+- High-purity dissection comparison (`8` whole-section SCC [>80% tumour cellularity] minus `20` pure-LCM SCC): `Cohen's d = +0.04212345`.
 
 ---
 
-## Script Inventory (`scripts/00..09`)
+## 2. Out-of-the-Box Figure & Workbook Reproduction from Bundled `source_data/` and `output/tables/`
 
-| Script | Environment | Description |
-|---|---|---|
-| `scripts/00_posctrl_gse51981.R` | R 4.6.1 (`limma`) | Methodological pipeline benchmark on GSE51981 (`max_iqr` tie-break invariance & label-permutation calibration; requires raw GEO matrix under `data/raw/posctrl/`) |
-| `scripts/01_stage1_pure_lcm_and_ovb.R` | R 4.6.1 (`limma`, `pROC`) | GSE63514 pure-LCM contrasts (H1, H2), dissection sensitivity, multi-cohort OVB decomposition (`GSE9750`, `GSE52903` summary receipt), and *ANO1*–*ANO10* family profile (`stage0/reforge_analysis_plan.json` & `stage0/inherited_validation_receipt.json` bundled) |
-| `scripts/02_stage2_scrna_endmembers_and_visium_ckdtree.py` | Python 3.11 (`scipy`, `numpy`, `pandas`) | GSE279998 12-donor primary SCC scRNA-seq compartment endmembers (`nlme` inputs), GSE208653 sensitivity, and GSE208654 10x Visium `cKDTree` spatial border profiles |
-| `scripts/02b_visium_border_permutation.py` | Python 3.11 (`numpy`, `scipy`) | Within-slide spatial permutation calibration (`B = 1,000`) for Visium border distance bins |
-| `scripts/02c_scrna_qc_and_marker_audit.py` | Python 3.11 (`matplotlib`, `numpy`) | Canonical marker validation and per-donor mitochondrial/gene QC summary (Supplementary Fig. S3) |
-| `scripts/03_stage2_forward_simplex_and_lme.R` | R 4.6.1 (`nlme` 3.1-169) | Donor-level linear mixed-effects (`nlme::lme`) 10-subcluster contrast and parameter-free three-compartment forward simplex mixing simulation |
-| `scripts/04_stage2_tcga_chr3p_429_arm_control.py` | Python 3.11 (`scipy`, `statsmodels`) | TCGA-CESC primary squamous (`n = 244`) batch-normalized `log2(RSEM + 1)` chr3p arm-wide 429-gene *cis*-dosage benchmark (`H3`), HM450 CpG methylation, and Hyeon et al. proteogenomic comparison (`H4`) |
-| `scripts/07a_fig2_lcm_progression_and_dissection.R` | R 4.6.1 (`ggplot2`, `patchwork`) | Figure 2 quantitative rendering from bundled `work/M1_M2_lcm/` and `output/tables/` |
-| `scripts/07b_fig3_sampling_deconfounding_forest.R` | R 4.6.1 (`ggplot2`, `patchwork`) | Figure 3 quantitative rendering from bundled `stage0/inherited_validation_receipt.json` and `work/` |
-| `scripts/07c_fig4_donor_scrna_and_visium_context.R` | R 4.6.1 (`ggplot2`, `patchwork`) | Figure 4 & Supplementary Fig. S1 quantitative rendering |
-| `scripts/07d_fig5_tcga_chr3p_arm_and_hyeon_subtypes.R` | R 4.6.1 (`ggplot2`, `patchwork`) | Figure 5 quantitative rendering |
-| `scripts/08a_compute_tmem16k_5oc9_6r65_metrics.py` | Python 3.11 (`numpy`) | Open-groove human TMEM16K X-ray homodimer crystal forms `5OC9` (3.20 Å, lipidic cubic phase) and `6R65` (3.50 Å, vapour diffusion; 611 resolved Chain A residues across positions 14–639) `Ca2+`-coordinating distances and Kabsch SVD Chain A `Calpha` RMSD (`0.546 Å` across `600` shared `Calpha` pairs) |
-| `scripts/08b_compose_figs2_structure_5oc9_6r65.py` | Python 3.11 (`Pillow`, `matplotlib`) | Supplementary Figure S2 composite assembly (uses bundled `work/M_pymol/` PyMOL 3.1.0 ray-traced panels) |
-| `scripts/08c_update_msa_and_render_fig6_figs2.py` | Python 3.11 (`matplotlib`, `Pillow`) | Clustal Omega 1.2.4 paralog alignment table (`Table_S7C`), Figure 6, and Supplementary Figure S2 rendering |
-| `scripts/09_purify_reader_tables_and_sidecars.py` | Python 3.11 (`openpyxl`) | Supplementary Tables workbook (`Supplementary_Tables.xlsx`, 14 worksheets), five-column `Table 1`, and reader row bindings |
+All row-level source tables underlying Figures 2–6, Supplementary Figures S1–S3, Table 1, and Online Resource 2 (`10142_ESM2.xlsx`, 24 data worksheets) are bundled directly under `source_data/` and `output/tables/`:
+
+```bash
+# Render 160-mm quantitative panels Figs. 2-5 and Supplementary Fig. S1 (R 4.6.1: ggplot2, patchwork)
+Rscript scripts/07_render_quantitative_figures_2_to_5_and_s1.R
+
+# Render 160-mm structural and single-cell QC panels Fig. 6, Supplementary Figs. S2 and S3 (Python 3.11: matplotlib, Pillow, numpy)
+python scripts/08_render_structure_and_scrna_qc_figures_6_s2_s3.py
+
+# Compile the 25-worksheet Online Resource 2 spreadsheet from output/tables/*.tsv (Python 3.11: openpyxl)
+python scripts/09_build_online_resource_2_workbook.py
+```
 
 ---
 
-## Public Data Accessions
+## 3. Repository Layout
 
-All cohorts and structural entries analyzed in this study are publicly available without restriction:
-- **NCBI GEO**: `GSE63514`, `GSE9750`, `GSE52903`, `GSE51981` (methodological positive control), `GSE279998` (12-donor primary SCC scRNA-seq), `GSE208653` (companion scRNA-seq), `GSE208654` (10x Visium spatial transcriptomics).
-- **NCI GDC / cBioPortal PanCancer Atlas**: `TCGA-CESC` (`n = 244` primary cervical squamous cell carcinomas).
-- **RCSB PDB / AlphaFold / Public Annotations**: `5OC9` (open groove, 3.20 Å), `6R65` (open groove, 3.50 Å), `AF-Q9NW15-F1-v6` (`Q9NW15`), `GTEx v10`, `Human Protein Atlas v24.0`, `ClinVar`, `gnomAD v4.1`.
+- `output/tables/`: Complete 1-to-1 TSV exports of `Table_1_Main_Summary.tsv` and all 24 data worksheets (`Table_S1.tsv` through `Table_S7D_660Res_5OC9_6R65_AF.tsv`) corresponding to `Online Resource 2` (`10142_ESM2.xlsx`).
+- `source_data/`: Standalone row-level analysis outputs and coordinates backing every quantitative figure panel (181 per-specimen bulk array values, official GPL570/GPL96 probe mappings, unified `8+6` and `8+7` OVB decompositions with `B = 6,000` bootstrap intervals, order-invariant 5-point marginal quadrature 209-point 2D simplex grids and 15-point 1D slices, 12-donor single-cell barcode accounting and 10-subcluster `nlme::lme` summaries, 3,389 Visium spot coordinates and 9-bin 1,000-shuffle intervals, 436 chromosome 3p TCGA-CESC regression rows, Hyeon et al. 2025 `Table S3B-Prot` row 1683 and 12-donor pseudobulk correlations, 14-pair TMEM16K `O–Ca2+` distances, Clustal Omega alignment, and 660-residue `5OC9`/`6R65`/AlphaFold coordinates).
+- `scripts/`:
+  - `00_posctrl_gse51981.R`: Methodological probe-collapse and permutation calibration script.
+  - `01_bulk_lcm_ovb_and_order_invariant_mixture.R`: Primary bulk `limma` contrasts, post hoc difference-in-differences, `ANO1`–`ANO10` BH FDR, unified `8+6`/`8+7` OVB + stratified bootstrap, 10-subcluster `nlme::lme`, and order-invariant 5-point marginal quadrature mixture model.
+  - `07_render_quantitative_figures_2_to_5_and_s1.R`: Direct figure renderer for Figs. 2–5 and Supplementary Fig. S1.
+  - `08_render_structure_and_scrna_qc_figures_6_s2_s3.py`: Direct figure renderer for Fig. 6 and Supplementary Figs. S2–S3.
+  - `09_build_online_resource_2_workbook.py`: Direct `.xlsx` workbook compiler for Online Resource 2.
+- `work/M_pymol/`: Frozen PyMOL 3.1.0 ray-traced open-groove human TMEM16K (`5OC9` / `6R65`) renders and camera projection metadata.
+- `public_repro/run_minimal_public_example.py`: Zero-dependency standard-library verification script.
+
+---
+
+## 4. Public Data Accessions
+
+- **NCBI GEO**: `GSE63514`, `GSE9750`, `GSE279998`, `GSE208654`, `GSE208653` (with `GSE52903` referenced via published aggregate summary statistics in `output/tables/Table_S3A_MultiCohort_OVB.tsv`).
+- **NCI GDC / cBioPortal PanCancer Atlas**: `TCGA-CESC` (`n = 244` complete-case primary cervical squamous cell carcinomas).
+- **Published Proteogenomic Supplement**: Hyeon et al. (2025) *Mol Cancer* 24:77 (`https://doi.org/10.1186/s12943-025-02256-3`, Supplementary Table S3B-Prot, row 1683).
+- **Molecular & Structural Databases**: Ensembl `GRCh38.p14` (`ENSG00000160746`), GTEx `v10`, Human Protein Atlas `v24.0` (`HPA051569`), gnomAD `v4.1.0`, NCBI ClinVar, RCSB PDB `5OC9` and `6R65`, AlphaFold `AF-Q9NW15-F1-v6`.
