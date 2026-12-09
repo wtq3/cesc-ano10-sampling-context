@@ -1,8 +1,8 @@
-# Tissue Sampling and the Cellular Context of *ANO10* Expression in Cervical Squamous Cell Carcinoma
+# Cross-Cohort Microdissected, Single-Cell, and Spatial Analyses of *ANO10* Expression and Comparator Sensitivity in Cervical Squamous Cell Carcinoma
 
 Companion reproducible analysis scripts, row-level source data tables, frozen PyMOL 3D crystal renders, and minimal public verification example for:
 
-> **Tissue sampling and the cellular context of *ANO10* expression in cervical squamous cell carcinoma**
+> **Cross-cohort microdissected, single-cell, and spatial analyses of *ANO10* expression and comparator sensitivity in cervical squamous cell carcinoma**
 >
 > Tianqiang Wu† (`wutianqiang5@gmail.com`, ORCID `0009-0002-7563-7391`), Xinyu Han† (`0009-0000-8696-0886`), Xinxin Hu‡ (`0009-0003-5048-6969`), and Yun Sun‡ (`0009-0000-2584-7740`)
 >

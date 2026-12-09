@@ -108,7 +108,7 @@ def main() -> None:
         ("Electronic Supplementary Material", "Online Resource 2 (10142_ESM2.xlsx — Supplementary Tables S1–S7)"),
         ("Target Journal", "Functional & Integrative Genomics"),
         ("Thematic Collection", "Integrative Multi-omics and Spatial Genomics for Human Disease (https://link.springer.com/collections/aiigghjegh)"),
-        ("Article Title", "Tissue sampling and the cellular context of ANO10 expression in cervical squamous cell carcinoma"),
+        ("Article Title", "Cross-cohort microdissected, single-cell, and spatial analyses of ANO10 expression and comparator sensitivity in cervical squamous cell carcinoma"),
         ("Authors", "Tianqiang Wu, Xinyu Han, Xinxin Hu, and Yun Sun"),
         ("Affiliation", "Department of Gynecology, Wenzhou TCM Hospital of Zhejiang Chinese Medical University, Wenzhou, Zhejiang, China"),
         ("Corresponding Authors", "Xinxin Hu (sunny-hxx@163.com); Yun Sun (sunyun7304@outlook.com)"),
