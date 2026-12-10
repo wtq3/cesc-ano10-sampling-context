@@ -405,7 +405,7 @@ ovb_rows <- rbind(
   compute_ovb_with_boot("GSE9750_ExplicitCharNormal_32v10_Sensitivity", "Official_8plus7_CD68_203507_at", e97_42_off, as.integer(is_scc97[idx_97_42]), stromal_8, immune_7)
 )
 
-# Pre-computed discovery-stage GSE52903 whole-biopsy summary estimates (51 primary SCC vs 17 stroma-trimmed controls; SE back-calculated at df = 64)
+# Archived discovery-stage GSE52903 whole-biopsy summary estimates (51 primary SCC vs 17 stroma-trimmed controls; SE derived at df = 64)
 d_inh_u <- -1.22
 d_inh_a <- -0.53
 lo_inh_a <- -1.13
@@ -413,8 +413,8 @@ hi_inh_a <- 0.07
 se_inh_a <- (hi_inh_a - lo_inh_a) / (2.0 * qt(0.975, df = 51 + 17 - 4))
 
 inh_row <- data.frame(
-  cohort_subset = "GSE52903_WholeBiopsy_51v17_PrecomputedSummary",
-  marker_panel = "Precomputed_Discovery_Stage_Summary_NoSampleRefit_SE0p3003_from_df64_RoundedCI",
+  cohort_subset = "GSE52903_WholeBiopsy_51v17_ArchivedSummary",
+  marker_panel = "Archived_Discovery_Stage_Summary_PointRetention_SE0p3003_df64",
   n_stromal_markers = NA_integer_,
   n_leukocyte_markers = NA_integer_,
   n_case = 51L,

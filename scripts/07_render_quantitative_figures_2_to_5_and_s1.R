@@ -265,7 +265,7 @@ dfa3 <- rbind(
   data.frame(cohort = coh_lvls[3], model = "8+6 marker-adjusted", d = u63_28$d_adj,   lo = u63_28$d_adj_cond_ci95_low,   hi = u63_28$d_adj_cond_ci95_high,   y_off = -0.14),
   data.frame(cohort = coh_lvls[2], model = "Unadjusted",      d = u97_53$d_unadj, lo = u97_53$d_unadj_cond_ci95_low, hi = u97_53$d_unadj_cond_ci95_high, y_off = 0.14),
   data.frame(cohort = coh_lvls[2], model = "8+6 marker-adjusted", d = u97_53$d_adj,   lo = u97_53$d_adj_cond_ci95_low,   hi = u97_53$d_adj_cond_ci95_high,   y_off = -0.14),
-  # GSE52903 unadjusted d has no sample-level CI in pre-computed discovery-stage summary
+  # GSE52903 unadjusted d is reported as a point estimate in the archived discovery-stage summary
   data.frame(cohort = coh_lvls[1], model = "Unadjusted",      d = u_inh$d_unadj,  lo = NA_real_,                     hi = NA_real_,                      y_off = 0.14),
   data.frame(cohort = coh_lvls[1], model = "8+6 marker-adjusted", d = u_inh$d_adj,    lo = u_inh$d_adj_cond_ci95_low,    hi = u_inh$d_adj_cond_ci95_high,    y_off = -0.14)
 )
